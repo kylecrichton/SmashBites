@@ -9,7 +9,7 @@
      5. menu (tabs, lemonade glasses, drinks)
      6. links (order / DoorDash / social / phone fallbacks)
      7. catering form (endpoint or pre-filled text message)
-     8. motion (hero FX canvas, intro, reveals, tickers, parallax)
+     8. motion (hero FX canvas, intro, reveals, parallax)
      9. preview checklist, JSON-LD, boot
    ========================================================================== */
 (() => {
@@ -236,26 +236,26 @@
       chipT = `Live · ${s.name}`;
       label = 'Live now';
       name = s.name;
-      meta = `Until ${fmtTime(s.end)}${s.address ? ' · ' + shortAddr(s.address) : ''}`;
+      meta = `until ${fmtTime(s.end)}`;
     } else if (st.kind === 'next') {
       const s = st.stop, w = whenLabel(s, today);
       chipT = `Next · ${w === 'Today' || w === 'Tomorrow' ? w : DOW[dowOf(s.date)]} ${fmtTime(s.start)}`;
-      label = w === 'Today' ? 'Up next · today' : `Next stop · ${w}`;
+      label = `Next · ${w === 'Today' || w === 'Tomorrow' ? w : DOW[dowOf(s.date)]} ${fmtTime(s.start)}`;
       name = s.name;
-      meta = `${fmtRange(s)}${s.address ? ' · ' + shortAddr(s.address) : ''}`;
+      meta = s.address ? shortAddr(s.address) : '';
     } else {
       chipT = `Schedule on ${biz.handle}`;
-      label = 'No stops posted';
+      label = 'Schedule';
       name = `Follow ${biz.handle}`;
-      meta = 'Truck locations post on social first';
+      meta = '';
     }
     if (chip) chip.dataset.state = st.kind;
     if (chipText) chipText.textContent = chipT;
     if (pill) {
       pill.dataset.state = st.kind;
-      $('[data-status="pill-label"]').textContent = label + (usingSample ? ' · sample' : '');
+      $('[data-status="pill-label"]').textContent = label;
       $('[data-status="pill-name"]').textContent = name;
-      $('[data-status="pill-meta"]').textContent = meta;
+      $('[data-status="pill-meta"]').textContent = meta + (usingSample && st.kind !== 'none' ? ' · sample' : '');
     }
     if (dock) dock.textContent = st.kind === 'live' ? 'Live now' : 'Find truck';
   }
@@ -375,7 +375,7 @@
         D('meter-label').textContent = `Window opens in ${fmtDur(s.startAt - now)}`;
       } else meter.hidden = true;
 
-      const noteText = s.note || (s.sample ? 'Sample stop — preview mode only. Real stops replace this automatically.' : '');
+      const noteText = s.note;
       note.textContent = noteText; note.hidden = !noteText;
 
       actions.hidden = false;
@@ -383,11 +383,8 @@
       if (s.address) {
         dir.hidden = false;
         dir.href = directionsUrl(s.address, IS_IOS);
-        alt.textContent = IS_IOS ? 'Open in Google Maps instead' : 'Open in Apple Maps instead';
-        alt.href = directionsUrl(s.address, !IS_IOS);
-        alt.target = '_blank';
-        alt.onclick = null;
-      } else { dir.hidden = true; alt.textContent = ''; }
+      } else dir.hidden = true;
+      alt.textContent = ''; alt.onclick = null;
       D('ics').onclick = () => downloadICS(s);
       D('share').onclick = () => shareStop(s);
 
@@ -516,7 +513,6 @@
     let k = 0;
     const stg = () => `class="stg" style="--i:${k++}"`;
     const head =
-      `<p class="panel-num stg" style="--i:${k++}">${pad(i + 1)} / ${pad(total)}</p>` +
       `<h3 class="panel-title stg" style="--i:${k++}">${esc(cat.name)}</h3>` +
       (cat.tagline ? `<p class="panel-tag stg" style="--i:${k++}">${esc(cat.tagline)}</p>` : '');
     const items = cat.items || [];
@@ -528,7 +524,7 @@
     if (cat.style === 'list') {
       return head + `<ol class="drinks">` + items.map((it, j) => {
         const pr = fmtPrice(it.price);
-        return `<li ${stg()}><small>${pad(j + 1)}</small><span>${esc(it.name)}</span>${pr ? `<span class="lead"></span><span class="price">${esc(pr)}</span>` : ''}</li>`;
+        return `<li ${stg()}><span>${esc(it.name)}</span>${pr ? `<span class="lead"></span><span class="price">${esc(pr)}</span>` : ''}</li>`;
       }).join('') + `</ol>`;
     }
     if (items.length) {
@@ -546,9 +542,8 @@
     return head + `<div class="soon stg" style="--i:${k++}">
       <p class="soon__label"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Lineup dropping soon</p>
       <p class="soon__title">The ${esc(cat.name)} card is being finalized.</p>
-      <p class="soon__text">Final ${esc(cat.name.toLowerCase())} and prices post here first — and on ${esc(biz.handle)}. Hungry now? Find the truck and order at the window.</p>
+      <p class="soon__text">Final ${esc(cat.name.toLowerCase())} and prices post here first, and on ${esc(biz.handle)}.</p>
       <div class="soon__ctas">
-        <a class="btn btn--red btn--sm" href="#today"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span>Find the truck</span></a>
         <a class="btn btn--dark btn--sm" href="${esc(links.instagram || '#follow')}" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg><span>Follow for the drop</span></a>
       </div>
       ${PREVIEW ? `<p class="soon__dev">Owner note (preview only): add items to <code>menu → ${esc(cat.id)} → items</code> in <code>nitro.config.js</code>.</p>` : ''}
@@ -564,7 +559,7 @@
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab');
       b.id = `tab-${c.id || i}`; b.setAttribute('aria-controls', 'menu-panel');
-      b.innerHTML = `<small>${pad(i + 1)}</small><span>${esc(c.name)}</span>`;
+      b.innerHTML = `<span>${esc(c.name)}</span>`;
       b.addEventListener('click', () => show(i, true));
       b.addEventListener('keydown', e => {
         const k = e.key; let n = null;
@@ -729,7 +724,7 @@
   class HeroFX {
     constructor(canvas, hero) {
       this.c = canvas; this.hero = hero; this.x = canvas.getContext('2d');
-      this.embers = []; this.sparks = []; this.rings = [];
+      this.sparks = [];
       this.bloom = RM ? 1 : 0; this.running = false; this.inView = true; this.last = 0; this.t = 0;
       this.resize();
       addEventListener('resize', () => { clearTimeout(this._rt); this._rt = setTimeout(() => this.resize(), 120); });
@@ -743,34 +738,20 @@
       this.mobile = this.w < 700;
       this.s = this.mobile ? 11 : 14;
       // reach is relative to the longer side; portrait phones need a much tighter field
-      this.dots = halftoneDots(this.w, this.h, 'tl', this.s, this.mobile ? .3 : .36)
-        .concat(halftoneDots(this.w, this.h, 'br', this.s, this.mobile ? .24 : .3));
-      this.maxEmbers = this.mobile ? 26 : 58;
+      this.dots = halftoneDots(this.w, this.h, 'tl', this.s, this.mobile ? .3 : .32)
+        .concat(halftoneDots(this.w, this.h, 'br', this.s, this.mobile ? .24 : .27));
       if (!this.running) this.draw(0);
     }
-    spawnEmber(initial) {
-      const w = this.w, h = this.h;
-      return {
-        x: Math.random() * w * 1.1 - w * .05,
-        y: initial ? Math.random() * h : h + 10 + Math.random() * 40,
-        vx: 8 + Math.random() * 34, vy: -(22 + Math.random() * 64),
-        size: .7 + Math.random() * 2.2, life: 0, max: 3 + Math.random() * 5,
-        hue: Math.random(), wob: Math.random() * TAU
-      };
-    }
     burst(px, py) {
-      const n = this.mobile ? 70 : 130;
+      const n = this.mobile ? 50 : 90;
       for (let i = 0; i < n; i++) {
         const a = Math.random() * TAU;
         const sp = 260 + Math.random() * (this.mobile ? 520 : 900);
         this.sparks.push({ x: px + Math.cos(a) * 30, y: py + Math.sin(a) * 18, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .7 - 60, life: 0, max: .45 + Math.random() * .75, w: 1 + Math.random() * 2.2 });
       }
-      this.rings.push({ x: px, y: py, life: 0, max: .75, R: Math.max(this.w, this.h) * .55 });
-      this.rings.push({ x: px, y: py, life: -.08, max: .9, R: Math.max(this.w, this.h) * .38 });
     }
     start() {
       if (RM) { this.draw(0); return; }
-      while (this.embers.length < this.maxEmbers * .6) this.embers.push(this.spawnEmber(true));
       this.running = true; this.last = performance.now();
       const loop = now => {
         if (!this.running) return;
@@ -782,12 +763,6 @@
     }
     step(dt) {
       this.bloom = Math.min(1, this.bloom + dt / .9);
-      if (this.embers.length < this.maxEmbers && Math.random() < .5) this.embers.push(this.spawnEmber(false));
-      this.embers = this.embers.filter(e => {
-        e.life += dt; e.wob += dt * 2;
-        e.x += (e.vx + Math.sin(e.wob) * 12) * dt; e.y += e.vy * dt;
-        return e.life < e.max && e.y > -20;
-      });
       this.sparks = this.sparks.filter(p => {
         p.life += dt;
         const drag = Math.pow(.06, dt);
@@ -795,7 +770,6 @@
         p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt;
         return p.life < p.max;
       });
-      this.rings = this.rings.filter(r => (r.life += dt) < r.max);
     }
     draw(t) {
       const x = this.x, w = this.w, h = this.h;
@@ -806,7 +780,7 @@
       x.beginPath();
       const half = this.s * .5;
       for (const d of this.dots) {
-        const breathe = RM ? 1 : .84 + .16 * Math.sin(t * 1.5 - d.ph);
+        const breathe = RM ? 1 : .9 + .1 * Math.sin(t * 1.1 - d.ph);
         const r = half * Math.pow(Math.min(d.f, 1), .8) * breathe * b * (d.f > 1 ? 1.12 : 1);
         if (r < .4) continue;
         x.moveTo(d.x + r, d.y); x.arc(d.x, d.y, r, 0, TAU);
@@ -814,27 +788,11 @@
       x.fill();
       if (RM) return;
       x.globalCompositeOperation = 'lighter';
-      for (const e of this.embers) {
-        const k = e.life / e.max;
-        const a = Math.sin(Math.PI * k) * (.55 + .45 * Math.sin(e.wob * 3));
-        const col = e.hue < .45 ? '254,213,4' : e.hue < .8 ? '255,120,40' : '250,2,68';
-        x.fillStyle = `rgba(${col},${(a * .18).toFixed(3)})`;
-        x.beginPath(); x.arc(e.x, e.y, e.size * 3.2, 0, TAU); x.fill();
-        x.fillStyle = `rgba(${col},${a.toFixed(3)})`;
-        x.beginPath(); x.arc(e.x, e.y, e.size, 0, TAU); x.fill();
-      }
       for (const p of this.sparks) {
         const k = 1 - p.life / p.max;
         x.strokeStyle = k > .55 ? `rgba(255,240,180,${k})` : `rgba(254,${Math.round(80 + 130 * k)},20,${k})`;
         x.lineWidth = p.w * k + .4;
         x.beginPath(); x.moveTo(p.px ?? p.x, p.py ?? p.y); x.lineTo(p.x, p.y); x.stroke();
-      }
-      for (const r of this.rings) {
-        if (r.life < 0) continue;
-        const k = r.life / r.max, e = easeOut(k);
-        x.strokeStyle = `rgba(255,255,255,${(.55 * (1 - k)).toFixed(3)})`;
-        x.lineWidth = 10 * (1 - k) + .5;
-        x.beginPath(); x.ellipse(r.x, r.y, r.R * e, r.R * e * .55, 0, 0, TAU); x.stroke();
       }
       x.globalCompositeOperation = 'source-over';
     }
@@ -842,10 +800,8 @@
 
   function staticHalftones() {
     const spots = [
-      ['.today', 'tr', 'rgba(174,2,53,.8)', .3, { right: 0, top: 0, w: .55, h: .45 }],
       ['.lineup__stage', 'tr', 'rgba(174,2,53,.75)', .42, { right: 0, top: 0, w: .7, h: .6 }],
-      ['.follow', 'br', '#E3021C', .34, { right: 0, bottom: 0, w: .6, h: .8 }],
-      ['.cater', 'tr', 'rgba(174,2,53,.85)', .3, { right: 0, top: 0, w: .6, h: .5 }]
+      ['.follow', 'br', '#E3021C', .34, { right: 0, bottom: 0, w: .6, h: .8 }]
     ];
     const draw = () => spots.forEach(([sel, corner, color, reach, box]) => {
       const host = $(sel); if (!host) return;
@@ -928,45 +884,30 @@
     targets.forEach(t => io.observe(t));
   }
 
-  function initTickers() {
-    $$('[data-ticker]').forEach(el => {
-      const base = el.innerHTML;
-      let html = base; el.innerHTML = html;
-      let guard = 0;
-      while (el.scrollWidth < innerWidth * 1.25 && guard++ < 12) { html += base; el.innerHTML = html; }
-      el.innerHTML = html + html;
-      const speed = el.closest('.ticker--back') ? 55 : 80;
-      el.style.setProperty('--dur', (el.scrollWidth / 2 / speed).toFixed(1) + 's');
-    });
-  }
-
   function initScrollFX() {
-    const nav = $('#nav'), hero = $('.hero'), inner = $('.hero__inner'), blades = $('.blades'), tickers = $('.tickers');
-    let lastY = scrollY, skew = 0, ticking = false;
+    const nav = $('#nav'), hero = $('.hero'), inner = $('.hero__inner'), blades = $('.blades');
+    let ticking = false;
     const onScroll = () => {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
         const y = scrollY;
-        nav.classList.toggle('is-stuck', y > 24);
+        const past = !hero || y > hero.offsetHeight - nav.offsetHeight - 40;
+        nav.classList.toggle('is-stuck', past || document.body.classList.contains('nav-open'));
+        nav.classList.toggle('past-hero', past || document.body.classList.contains('nav-open'));
+        document.body.classList.toggle('past-hero', past);
         if (!RM && hero) {
           const hh = hero.offsetHeight, p = clamp(y / hh, 0, 1.2);
           if (p <= 1.1) {
-            inner.style.transform = `translate3d(0, ${(p * 90).toFixed(1)}px, 0)`;
+            inner.style.transform = `translate3d(0, ${(p * 60).toFixed(1)}px, 0)`;
             inner.style.opacity = (1 - p * 1.05).toFixed(3);
             blades.style.transform = `translate3d(0, ${(p * -70).toFixed(1)}px, 0)`;
           }
-          const v = y - lastY;
-          skew = clamp(skew * .8 + v * .25, -10, 10);
-          if (tickers) tickers.style.transform = `skewX(${(-skew).toFixed(2)}deg)`;
         }
-        lastY = y;
       });
     };
     addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    // ease the ticker skew back to 0 when scrolling stops
-    if (!RM) setInterval(() => { if (Math.abs(skew) > .05) { skew *= .7; if (tickers) tickers.style.transform = `skewX(${(-skew).toFixed(2)}deg)`; } }, 80);
 
     // current section in nav
     const map = new Map($$('.nav__links a').map(a => [a.getAttribute('href').slice(1), a]));
@@ -979,7 +920,7 @@
 
   function initParallax() {
     if (RM || !matchMedia('(pointer: fine)').matches) return;
-    const hero = $('.hero'), logo = $('.hero__logo img'), a = $('.hero__line--a'), b = $('.hero__line--b');
+    const hero = $('.hero'), logo = $('.hero__logo img');
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
     hero.addEventListener('pointermove', e => {
       const r = hero.getBoundingClientRect();
@@ -989,9 +930,7 @@
     hero.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
     function tick() {
       cx += (tx - cx) * .08; cy += (ty - cy) * .08;
-      logo.style.transform = `translate3d(${(cx * 22).toFixed(2)}px, ${(cy * 14).toFixed(2)}px, 0)`;
-      a.style.transform = `translate3d(${(cx * -16).toFixed(2)}px, ${(cy * -8).toFixed(2)}px, 0)`;
-      b.style.transform = `translate3d(${(cx * -26).toFixed(2)}px, ${(cy * -10).toFixed(2)}px, 0)`;
+      logo.style.transform = `translate3d(${(cx * 14).toFixed(2)}px, ${(cy * 9).toFixed(2)}px, 0)`;
       raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > .001) ? requestAnimationFrame(tick) : null;
     }
   }
@@ -1040,7 +979,7 @@
       $('use', burger).setAttribute('href', open ? '#i-x' : '#i-menu');
       document.body.style.overflow = open ? 'hidden' : '';
       document.body.classList.toggle('nav-open', open);
-      $('#nav').classList.toggle('is-stuck', open || scrollY > 24);
+      window.dispatchEvent(new Event('scroll'));
       if (open) $('a', mnav).focus();
     };
     burger.addEventListener('click', () => set(mnav.hidden));
@@ -1136,7 +1075,6 @@
     wireLinks();
     initNav();
     initHeroMedia();
-    initTickers();
     initMenu();
     initCatering();
     initReveals();

@@ -86,11 +86,11 @@
   <div class="mnav" id="mnav" hidden>
     <div class="mnav__blades" aria-hidden="true"></div>
     <nav class="mnav__links" aria-label="Mobile">
-      <a href="#today"><small>01</small>Find the truck</a>
-      <a href="#menu"><small>02</small>Menu</a>
-      <a href="#order"><small>03</small>Order</a>
-      <a href="#follow"><small>04</small>Follow</a>
-      <a href="#catering"><small>05</small>We cater</a>
+      <a href="#today">Find the truck</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order</a>
+      <a href="#follow">Follow</a>
+      <a href="#catering">We cater</a>
     </nav>
     <div class="mnav__contact">
       <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
@@ -105,53 +105,37 @@
       <div class="hero__media" data-hero-media aria-hidden="true"></div>
       <canvas class="hero__fx" aria-hidden="true"></canvas>
       <svg class="blades" viewBox="0 0 1600 900" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-        <polygon class="blade b1" points="-60,112 -60,300 1020,-30 820,-30"/>
-        <polygon class="blade b2" points="-60,290 -60,345 1180,-30 1080,-30"/>
-        <polygon class="blade b3" points="250,262 1500,-30 1660,-30 1660,-12"/>
-        <polygon class="blade b4" points="560,292 1660,40 1660,-30 1560,-30"/>
-        <polygon class="blade b5" points="1130,150 1660,10 1660,52"/>
+        <g transform="scale(1 .66)">
+          <polygon class="blade b1" points="-60,112 -60,300 1020,-30 820,-30"/>
+          <polygon class="blade b2" points="-60,290 -60,345 1180,-30 1080,-30"/>
+          <polygon class="blade b3" points="250,262 1500,-30 1660,-30 1660,-12"/>
+          <polygon class="blade b4" points="560,292 1660,40 1660,-30 1560,-30"/>
+          <polygon class="blade b5" points="1130,150 1660,10 1660,52"/>
+        </g>
         <polygon class="blade b6" points="-60,820 -60,960 420,960"/>
-        <polygon class="blade glint" points="300,250 1550,-30 1600,-30 330,262"/>
       </svg>
 
       <div class="hero__inner">
-        <p class="hero__kicker" data-intro="4">
-          <svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>
-          <span>Pizza truck · <span data-bind="area">Omaha, NE</span></span>
-        </p>
-
         <h1 class="hero__title">
-          <span class="hero__line hero__line--a" data-intro="3"><span>The main event</span></span>
           <span class="hero__logo" data-intro="logo">
             <img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776" fetchpriority="high">
           </span>
-          <span class="hero__line hero__line--b" data-intro="3"><span>is <em>pizza.</em></span></span>
+          <span class="sr-only"> — pizza truck. Find the truck today, order online or on DoorDash, and book catering.</span>
         </h1>
 
-        <div class="hero__foot">
-          <div class="hero__pitch" data-intro="5">
-            <p>Pizza, Bread Bites, Signature Finishes and lemonade — rolling out of the Nitro Pizza truck. Find us today, order ahead, or book us for your event.</p>
-            <div class="hero__ctas">
-              <a class="btn btn--yellow" href="#order" data-link="order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span>Order direct</span></a>
-              <a class="btn btn--dark" href="#order" data-link="doordash"><svg class="i" aria-hidden="true"><use href="#i-dash"/></svg><span>DoorDash</span></a>
-            </div>
-          </div>
-          <a class="today-pill" href="#today" data-intro="6" data-status="pill">
+        <div class="hero__bar" data-intro="5">
+          <a class="today-pill" href="#today" data-status="pill">
+            <span class="today-pill__dot" aria-hidden="true"></span>
             <span class="today-pill__label" data-status="pill-label">Today</span>
             <span class="today-pill__name" data-status="pill-name">Loading schedule…</span>
-            <span class="today-pill__meta" data-status="pill-meta">&nbsp;</span>
-            <span class="today-pill__go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+            <span class="today-pill__meta" data-status="pill-meta"></span>
+            <svg class="i today-pill__go" aria-hidden="true"><use href="#i-arrow"/></svg>
           </a>
+          <div class="hero__ctas">
+            <a class="btn btn--yellow" href="#order" data-link="order"><span>Order direct</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--dark" href="#order" data-link="doordash"><span>DoorDash</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
         </div>
-      </div>
-
-      <div class="tickers" aria-hidden="true">
-        <div class="ticker ticker--back"><div class="ticker__track" data-ticker>
-          <span>@NITROPIZZATRUCK</span><i></i><span>402-316-2283</span><i></i><span>NITROPIZZATRUCK.COM</span><i></i><span>WE CATER</span><i></i>
-        </div></div>
-        <div class="ticker ticker--front"><div class="ticker__track" data-ticker>
-          <span>Pizza</span><svg class="i"><use href="#i-bolt"/></svg><span>Bread Bites</span><svg class="i"><use href="#i-bolt"/></svg><span>Signature Finishes</span><svg class="i"><use href="#i-bolt"/></svg><span>Lemonade</span><svg class="i"><use href="#i-bolt"/></svg><span>Drinks</span><svg class="i"><use href="#i-bolt"/></svg>
-        </div></div>
       </div>
     </section>
 
@@ -159,8 +143,8 @@
     <section class="today" id="today" aria-labelledby="today-h">
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">01</span> Find the truck</p>
-          <h2 class="display" id="today-h" data-split>Where's the <span class="y">truck?</span></h2>
+          <p class="eyebrow" data-reveal>Find the truck</p>
+          <h2 class="display" id="today-h" data-split>Where's the truck?</h2>
           <p class="sec-head__aside" data-reveal>Today and this week. Times are <span data-bind="tzname">Central</span>. Last-minute changes post first on <a href="#follow" data-link="instagram">@nitropizzatruck</a>.</p>
         </header>
 
@@ -211,7 +195,6 @@
         <div class="week" data-reveal>
           <div class="week__head">
             <h3 class="week__title">This week</h3>
-            <p class="week__hint">Tap a day to see the stop</p>
           </div>
           <ol class="week__list" data-week role="list"></ol>
         </div>
@@ -221,14 +204,10 @@
     <!-- ============ MENU / THE LINEUP ============ -->
     <section class="menu" id="menu" aria-labelledby="menu-h">
       <div class="wrap">
-        <header class="sec-head sec-head--row">
+        <header class="sec-head">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span> The menu</p>
-            <h2 class="display" id="menu-h" data-split>The <span class="y">lineup.</span></h2>
-          </div>
-          <div class="sec-head__ctas" data-reveal>
-            <a class="btn btn--yellow btn--sm" href="#order" data-link="order"><span>Order direct</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--dark btn--sm" href="#order" data-link="doordash"><span>DoorDash</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p class="eyebrow" data-reveal>The menu</p>
+            <h2 class="display" id="menu-h" data-split>The lineup.</h2>
           </div>
         </header>
 
@@ -247,12 +226,11 @@
     <section class="order" id="order" aria-labelledby="order-h">
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span> Order</p>
-          <h2 class="display" id="order-h" data-split>Hungry? <span class="y">Tap in.</span></h2>
+          <p class="eyebrow" data-reveal>Order</p>
+          <h2 class="display" id="order-h" data-split>Hungry? Tap in.</h2>
         </header>
         <div class="ramps">
           <a class="ramp ramp--direct" href="#order" data-link="order" data-reveal="slash">
-            <span class="ramp__num">01</span>
             <span class="ramp__body">
               <span class="ramp__title">Order direct</span>
               <span class="ramp__sub" data-ramp-sub="order">Order ahead online, straight from the truck.</span>
@@ -261,7 +239,6 @@
             <span class="ramp__streaks" aria-hidden="true"><i></i><i></i><i></i></span>
           </a>
           <a class="ramp ramp--dash" href="#order" data-link="doordash" data-reveal="slash">
-            <span class="ramp__num">02</span>
             <span class="ramp__body">
               <span class="ramp__title">Order on DoorDash</span>
               <span class="ramp__sub">Prefer the app? Find Nitro Pizza on DoorDash.</span>
@@ -277,7 +254,7 @@
     <section class="follow" id="follow" aria-labelledby="follow-h">
       <div class="wrap">
         <header class="sec-head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span> Follow the truck</p>
+          <p class="eyebrow" data-reveal>Follow the truck</p>
           <h2 class="follow__handle" id="follow-h" data-fit><span class="r">@</span>NITROPIZZATRUCK</h2>
           <p class="sec-head__aside" data-reveal>Location drops, schedule changes and what's new on the truck post here first.</p>
         </header>
@@ -307,7 +284,7 @@
     <section class="cater" id="catering" aria-labelledby="cater-h">
             <div class="wrap cater__grid">
         <div class="cater__copy">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">05</span> Catering</p>
+          <p class="eyebrow" data-reveal>Catering</p>
           <h2 class="display cater__title" id="cater-h" data-split><span class="y">We cater.</span></h2>
           <p class="cater__lede" data-reveal>Bring the Nitro Pizza truck to your event. Send the date, headcount and location and we'll take it from there.</p>
           <div class="cater__direct" data-reveal>
