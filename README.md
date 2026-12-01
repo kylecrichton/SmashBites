@@ -16,23 +16,19 @@ Preview locally: `python3 -m http.server` in this folder, then open http://local
 
 ---
 
-## What's on the page
+## How the site is built
 
-| Section | What it does |
+It's built like an app, not a brochure. A food truck site has one main job: answer *where is it right now, and can I order?*
+
+| Part | What it does |
 |---|---|
-| **Hero ("the entrance")** | Red blades slash in, the logo slams down with a spark burst, halftone corners breathe, embers drift. A live pill shows where the truck is right now. Pointer parallax on desktop. |
-| **Where's the truck** | Today's stop with a LIVE / UP NEXT / WRAPPED badge, a service-window countdown bar, directions (Apple Maps on iPhone, Google elsewhere), add-to-calendar (.ics) and share. Dark map embed. The trailer drives in from the left and parks: rims spin to match the distance travelled, the suspension settles, dust kicks up. Below that is a 7-day strip where you tap any day to load it. |
-| **Menu ("the lineup")** | Category tabs (keyboard accessible) with diagonal transitions. Lemonade flavors render as animated glasses with a liquid wave, bubbles and ice. Categories with no items show a designed "lineup dropping soon" state instead of a fake menu. |
-| **Order** | Two separate full-width ramps: **Order Direct** and **Order on DoorDash**. |
-| **Follow** | @NITROPIZZATRUCK sized to fill the width, plus Instagram, Facebook and a copy-handle button. |
-| **Catering ("WE CATER")** | Call / text buttons and a request form. With no backend, the form opens a pre-filled text message to 402-316-2283 (on a computer it copies the request). Add a form endpoint and it emails instead. |
-| **Mobile** | A thumb-reach dock (Order / DoorDash / Find Truck) slides in once the hero buttons scroll away. Full-screen menu. |
-| **Accessibility** | `prefers-reduced-motion` turns every animation off (the truck is shown parked). Skip link, real tabs, focus styles, semantic landmarks, no horizontal scroll at 390px. |
-| **SEO** | Open Graph image, favicons, web manifest, FoodEstablishment JSON-LD. Every real upcoming stop is published as a schema.org Event. |
+| **Live tracker** (left rail on desktop, pull-up sheet on phones) | Always visible. Shows the live / next / wrapped status, a countdown bar, the stop name and address, Directions (Apple Maps on iPhone, Google elsewhere), add-to-calendar and share, plus a 7-day list you can tap to load any day, and the **Order direct / DoorDash** buttons. On phones it collapses to a bar at the bottom ("Live now · Midtown Lunch Run · Order"); tap it to pull up the full schedule. |
+| **Hero** | Wide italic livery headline. The trailer (cut from the approved wrap) drives in from the left with wheels spinning to match the distance, then settles on the red planes. |
+| **Menu** | A typeset menu board: categories with rules, dotted leaders to prices, flavour swatches for lemonade. Empty categories say "Announcing soon". No invented items. |
+| **Catering** | WE CATER, contact lines, the opposite-side trailer, and a request form on a red plane. With no backend the form opens a pre-filled text to 402-316-2283 (on a computer it copies the request). Add a form endpoint and it emails instead. |
+| **Footer** | Brand contact block (WE CATER / website / phone / handle), links, service area. |
 
-All times are calculated in **America/Chicago**, whatever timezone the visitor is in.
-
----
+Type is **Archivo** (variable): width 125% italic for display, 100% for everything else. Reduced-motion users get the parked truck and no entrance. All times are calculated in **America/Chicago**, whatever timezone the visitor is in.
 
 ## Running it day to day
 

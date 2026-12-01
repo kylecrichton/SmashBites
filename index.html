@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nitro Pizza — Pizza Truck · Where's the truck today</title>
-  <meta name="description" content="Nitro Pizza food truck. Find where the truck is today and this week, see the menu, order online or on DoorDash, and book Nitro Pizza for catering. 402-316-2283 · @nitropizzatruck">
+  <title>Nitro Pizza — Pizza truck · Where's the truck today</title>
+  <meta name="description" content="Nitro Pizza food truck. Track the truck live, see this week's stops, browse the menu, order online or on DoorDash, and book Nitro Pizza for catering. 402-316-2283 · @nitropizzatruck">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://nitropizzatruck.com/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nitro Pizza">
-  <meta property="og:title" content="Nitro Pizza — Where's the truck today?">
-  <meta property="og:description" content="Today's stop, this week's schedule, the menu, online ordering, DoorDash and catering.">
+  <meta property="og:title" content="Nitro Pizza — where's the truck today?">
+  <meta property="og:description" content="Live truck location, this week's stops, the menu, online ordering, DoorDash and catering.">
   <meta property="og:url" content="https://nitropizzatruck.com/">
   <meta property="og:image" content="https://nitropizzatruck.com/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,342 +26,220 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/logo-cut.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/nitro.css">
 
   <script>
-    document.documentElement.classList.replace('no-js', 'js');
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
   </script>
 </head>
 <body>
-  <a class="skip" href="#today">Skip to today's truck location</a>
+  <a class="skip" href="#tracker">Skip to the truck's location</a>
 
-  <!-- ============ ICON SPRITE ============ -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 1 4 14h6l-2 9 11-14h-6l3-8z" fill="currentColor"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12.2A7 7 0 0 0 5 9.8C5 15.4 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.8" r="2.6" fill="currentColor"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3.5 2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
       <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2.2-7.8z" fill="currentColor"/></symbol>
-      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
-      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
-      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 8h16l-1.3 13H5.3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
-      <symbol id="i-dash" viewBox="0 0 24 24"><path d="M2 9h11.5a4 4 0 0 1 0 8H7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><path d="M5 13h8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
-      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
       <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.6 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.3h2.8V22z" fill="currentColor"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 2.8 9.5 2l2 5-2.3 1.6a12 12 0 0 0 6.2 6.2L17 12.5l5 2-.8 2.9A3 3 0 0 1 18.3 20 16.5 16.5 0 0 1 4 5.7a3 3 0 0 1 2.6-2.9z" fill="currentColor"/></symbol>
-      <symbol id="i-sms" viewBox="0 0 24 24"><path d="M3 4h18v12.5H9.5L4.5 21v-4.5H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V3H3v13h5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M9 18h12" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
-      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1.5 5h14.5v11H1.5zM16 9h3.5l3 3.5V16H16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="2.1" fill="currentColor"/><circle cx="18" cy="17.5" r="2.1" fill="currentColor"/><path d="M4 8.5h7" stroke="currentColor" stroke-width="2.1"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
     </defs>
   </svg>
 
-  <!-- ============ NAV ============ -->
-  <header class="nav" id="nav">
-    <a class="nav__logo" href="#top" aria-label="Nitro Pizza — back to top">
-      <img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776">
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#today">Find the truck</a>
-      <a href="#menu">Menu</a>
-      <a href="#order">Order</a>
-      <a href="#follow">Follow</a>
-      <a href="#catering">Catering</a>
-    </nav>
-    <a class="status-chip" href="#today" data-status="chip">
-      <span class="status-chip__dot" aria-hidden="true"></span>
-      <span class="status-chip__text" data-status="chip-text">Checking the schedule…</span>
-    </a>
-    <a class="btn btn--yellow btn--sm nav__order" href="#order" data-link="order"><span>Order now</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
-      <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
-    </button>
-  </header>
+  <div class="app">
 
-  <div class="mnav" id="mnav" hidden>
-    <div class="mnav__blades" aria-hidden="true"></div>
-    <nav class="mnav__links" aria-label="Mobile">
-      <a href="#today">Find the truck</a>
-      <a href="#menu">Menu</a>
-      <a href="#order">Order</a>
-      <a href="#follow">Follow</a>
-      <a href="#catering">We cater</a>
-    </nav>
-    <div class="mnav__contact">
-      <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
-      <a href="#follow" data-link="instagram">@NITROPIZZATRUCK</a>
+    <!-- ===== THE TRACKER: sticky left rail on desktop, pull-up sheet on phones ===== -->
+    <aside class="rail" id="tracker" aria-label="Where's the truck">
+      <div class="rail__bar">
+        <button class="rail__handle" type="button" aria-expanded="false" aria-controls="rail-body" data-sheet-toggle>
+          <span class="dot" data-dot></span>
+          <span class="rail__handle-text"><span class="rail__handle-label" data-bar="label">Today</span><span class="rail__handle-name" data-bar="name">Checking the schedule…</span></span>
+          <svg class="i rail__chev" aria-hidden="true"><use href="#i-up"/></svg>
+        </button>
+        <a class="btn btn--y btn--sm rail__bar-order" href="#menu" data-link="order">Order</a>
+      </div>
+
+      <div class="rail__body" id="rail-body">
+        <a class="rail__logo" href="#top" aria-label="Nitro Pizza, back to top">
+          <img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776">
+        </a>
+
+        <section class="now" aria-labelledby="now-name">
+          <p class="now__state"><span class="dot" data-dot></span><span data-now="state">Today</span></p>
+          <h2 class="now__name" id="now-name" data-now="name">Checking the schedule…</h2>
+          <p class="now__addr" data-now="addr"></p>
+          <div class="now__time">
+            <span class="now__range" data-now="range"></span>
+            <span class="now__left" data-now="left"></span>
+          </div>
+          <div class="now__bar" data-now="bar" hidden><span data-now="fill"></span></div>
+          <div class="now__acts" data-now="acts">
+            <a class="act act--go" data-now="dir" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>
+            <button class="act" type="button" data-now="ics"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Calendar</button>
+            <button class="act" type="button" data-now="share"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+          </div>
+          <button class="now__jump" type="button" data-now="jump" hidden></button>
+        </section>
+
+        <section class="week" aria-labelledby="week-h">
+          <h3 class="week__h" id="week-h">This week</h3>
+          <ol class="week__list" data-week></ol>
+          <p class="week__note">Times in <span data-bind="tz">Central</span>. Changes post first on <a href="#" data-link="instagram">Instagram</a>.</p>
+        </section>
+
+        <div class="rail__order">
+          <a class="btn btn--y" href="#menu" data-link="order">Order direct</a>
+          <a class="btn btn--o" href="#menu" data-link="doordash">DoorDash</a>
+        </div>
+
+        <div class="rail__meta">
+          <a href="#" data-link="instagram" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="#" data-link="facebook" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
+          <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
+          <span class="rail__preview" data-preview-note hidden>Preview · sample stops</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== THE SITE ===== -->
+    <div class="canvas">
+      <header class="top" data-top>
+        <a class="top__logo" href="#top" aria-label="Nitro Pizza, back to top"><img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776"></a>
+        <nav class="top__nav" aria-label="Primary">
+          <a href="#menu">Menu</a>
+          <a href="#catering">Catering</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="top__side">
+          <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
+          <a class="top__icon" href="#" data-link="instagram" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a class="top__icon" href="#" data-link="facebook" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
+        </div>
+        <button class="top__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu" data-drawer-toggle>
+          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </header>
+
+      <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-h">
+          <div class="hero__stage" aria-hidden="true">
+            <svg class="hero__planes" viewBox="0 0 1000 600" preserveAspectRatio="xMaxYMax slice">
+              <polygon class="pl pl1" points="0,640 0,560 1040,150 1040,250"/>
+              <polygon class="pl pl2" points="120,640 300,640 1040,330 1040,286"/>
+              <polygon class="pl pl3" points="420,640 452,640 1040,400 1040,386"/>
+            </svg>
+            <canvas class="hero__dots" data-dots></canvas>
+          </div>
+
+          <div class="hero__copy">
+            <h1 class="hero__h" id="hero-h"><span>Hot pizza.</span> <span>Moving target.</span></h1>
+            <p class="hero__sub">Pizza, Bread Bites, Signature Finishes and lemonade from the Nitro Pizza truck. Track it live, order ahead, or book it for your event.</p>
+            <div class="hero__ctas">
+              <a class="btn btn--y" href="#menu" data-link="order">Order direct</a>
+              <a class="btn btn--o" href="#menu" data-link="doordash">DoorDash</a>
+              <button class="hero__find" type="button" data-sheet-open>Where's the truck today? <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+
+          <div class="rig" data-rig aria-hidden="true">
+            <div class="rig__streaks"><i></i><i></i><i></i></div>
+            <div class="rig__body">
+              <img class="rig__img" src="assets/img/trailer-serving.webp" alt="" width="886" height="468">
+              <img class="rig__rim rig__rim--l" src="assets/img/rim-l.webp" alt="" width="70" height="70">
+              <img class="rig__rim rig__rim--r" src="assets/img/rim-r.webp" alt="" width="70" height="70">
+            </div>
+            <img class="rig__mirror" src="assets/img/trailer-serving.webp" alt="" width="886" height="468">
+          </div>
+        </section>
+
+        <section class="menu" id="menu" aria-labelledby="menu-h">
+          <div class="menu__side">
+            <h2 class="h2" id="menu-h">Menu</h2>
+            <p class="menu__lede">Pizza, Bread Bites, Signature Finishes, lemonade and cold drinks. The full lineup and prices post here first, and on <a href="#" data-link="instagram">@nitropizzatruck</a>.</p>
+            <ul class="menu__links">
+              <li><a href="#menu" data-link="order">Order direct <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#menu" data-link="doordash">Order on DoorDash <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            </ul>
+          </div>
+          <div class="board" data-menu></div>
+        </section>
+
+        <section class="cater" id="catering" aria-labelledby="cater-h">
+          <div class="cater__info">
+            <h2 class="h2 cater__h" id="cater-h">We cater</h2>
+            <p class="cater__lede">Bring the truck to your event. Send the date, headcount and location and we'll come back to you with the details.</p>
+            <dl class="cater__lines">
+              <div><dt>Call or text</dt><dd><a href="tel:+14023162283" data-link="tel">402-316-2283</a></dd></div>
+              <div><dt>Instagram</dt><dd><a href="#" data-link="instagram">@nitropizzatruck</a></dd></div>
+              <div><dt>Website</dt><dd>nitropizzatruck.com</dd></div>
+            </dl>
+            <img class="cater__rig" src="assets/img/trailer-opposite.webp" alt="The Nitro Pizza trailer, showing the We Cater contact panel" width="912" height="414" loading="lazy">
+          </div>
+
+          <form class="cform" data-cform novalidate>
+            <h3 class="cform__h">Request the truck</h3>
+            <div class="f"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+            <div class="f"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+            <div class="f f--half"><label for="cf-date">Event date</label><input id="cf-date" name="date" type="date" required></div>
+            <div class="f f--half"><label for="cf-guests">Guests</label><input id="cf-guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="About how many" required></div>
+            <div class="f"><label for="cf-where">Location</label><input id="cf-where" name="location" autocomplete="street-address" placeholder="Venue or address" required></div>
+            <div class="f"><label for="cf-notes">Details</label><textarea id="cf-notes" name="notes" rows="3" placeholder="Event type, serving window, questions"></textarea></div>
+            <button class="btn btn--k cform__go" type="submit"><span data-cform-label>Text this request</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="cform__fine" data-cform-fine>Opens a pre-filled text to 402-316-2283.</p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="foot" id="contact">
+        <div class="foot__grid">
+          <img class="foot__logo" src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776" loading="lazy">
+          <nav class="foot__col" aria-label="Visit">
+            <p class="foot__h">Visit</p>
+            <a href="#tracker" data-sheet-open-link>Where's the truck</a>
+            <a href="#menu">Menu</a>
+            <a href="#catering">Catering</a>
+          </nav>
+          <nav class="foot__col" aria-label="Order">
+            <p class="foot__h">Order</p>
+            <a href="#menu" data-link="order">Order direct</a>
+            <a href="#menu" data-link="doordash">DoorDash</a>
+          </nav>
+          <div class="foot__col foot__contact">
+            <p class="foot__cater">We cater</p>
+            <span>NITROPIZZATRUCK.COM</span>
+            <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
+            <a href="#" data-link="instagram">@NITROPIZZATRUCK</a>
+          </div>
+        </div>
+        <div class="foot__base">
+          <span>© <span data-bind="year">2026</span> Nitro Pizza · <span data-bind="area">Omaha, NE</span></span>
+          <span data-preview-note hidden>Preview build: sample schedule and placeholder ordering links.</span>
+        </div>
+      </footer>
     </div>
   </div>
 
-  <main id="main">
-
-    <!-- ============ HERO / THE ENTRANCE ============ -->
-    <section class="hero" id="top" aria-label="Nitro Pizza">
-      <div class="hero__media" data-hero-media aria-hidden="true"></div>
-      <canvas class="hero__fx" aria-hidden="true"></canvas>
-      <svg class="blades" viewBox="0 0 1600 900" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
-        <g transform="scale(1 .66)">
-          <polygon class="blade b1" points="-60,112 -60,300 1020,-30 820,-30"/>
-          <polygon class="blade b2" points="-60,290 -60,345 1180,-30 1080,-30"/>
-          <polygon class="blade b3" points="250,262 1500,-30 1660,-30 1660,-12"/>
-          <polygon class="blade b4" points="560,292 1660,40 1660,-30 1560,-30"/>
-          <polygon class="blade b5" points="1130,150 1660,10 1660,52"/>
-        </g>
-        <polygon class="blade b6" points="-60,820 -60,960 420,960"/>
-      </svg>
-
-      <div class="hero__inner">
-        <h1 class="hero__title">
-          <span class="hero__logo" data-intro="logo">
-            <img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776" fetchpriority="high">
-          </span>
-          <span class="sr-only"> — pizza truck. Find the truck today, order online or on DoorDash, and book catering.</span>
-        </h1>
-
-        <div class="hero__bar" data-intro="5">
-          <a class="today-pill" href="#today" data-status="pill">
-            <span class="today-pill__dot" aria-hidden="true"></span>
-            <span class="today-pill__label" data-status="pill-label">Today</span>
-            <span class="today-pill__name" data-status="pill-name">Loading schedule…</span>
-            <span class="today-pill__meta" data-status="pill-meta"></span>
-            <svg class="i today-pill__go" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-          <div class="hero__ctas">
-            <a class="btn btn--yellow" href="#order" data-link="order"><span>Order direct</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--dark" href="#order" data-link="doordash"><span>DoorDash</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ WHERE'S THE TRUCK ============ -->
-    <section class="today" id="today" aria-labelledby="today-h">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow" data-reveal>Find the truck</p>
-          <h2 class="display" id="today-h" data-split>Where's the truck?</h2>
-          <p class="sec-head__aside" data-reveal>Today and this week. Times are <span data-bind="tzname">Central</span>. Last-minute changes post first on <a href="#follow" data-link="instagram">@nitropizzatruck</a>.</p>
-        </header>
-
-        <div class="today__grid">
-          <article class="stop-card" data-reveal="wipe">
-            <div class="stop-card__top">
-              <span class="badge" data-day="badge"><i class="badge__dot" aria-hidden="true"></i><span data-day="badge-text">Today</span></span>
-              <span class="stop-card__date" data-day="date"></span>
-            </div>
-            <h3 class="stop-card__name" data-day="name">Loading…</h3>
-            <p class="stop-card__addr"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-day="addr"></span></p>
-            <p class="stop-card__time"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span data-day="time"></span></p>
-            <div class="meter" data-day="meter" hidden>
-              <div class="meter__bar"><span data-day="meter-fill"></span></div>
-              <p class="meter__label" data-day="meter-label"></p>
-            </div>
-            <p class="stop-card__note" data-day="note" hidden></p>
-            <div class="stop-card__actions" data-day="actions">
-              <a class="btn btn--red" data-day="directions" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-nav"/></svg><span>Directions</span></a>
-              <button class="btn btn--dark btn--icon" type="button" data-day="ics" aria-label="Add to calendar"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><span>Calendar</span></button>
-              <button class="btn btn--dark btn--icon" type="button" data-day="share" aria-label="Share this stop"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></button>
-            </div>
-            <a class="stop-card__alt" data-day="alt-map" href="#" target="_blank" rel="noopener"></a>
-            <ul class="also" data-day="also" hidden></ul>
-          </article>
-
-          <div class="mapstage">
-            <div class="mapframe" data-reveal="wipe">
-              <div class="mapframe__fallback" aria-hidden="true">
-                <svg class="i"><use href="#i-pin"/></svg>
-              </div>
-              <iframe data-day="map" title="Map of the selected truck stop" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
-              <p class="mapframe__tag" data-day="maptag"></p>
-            </div>
-            <div class="rig" data-rig aria-hidden="true">
-              <div class="rig__glow"></div>
-              <div class="rig__body">
-                <img class="rig__img" src="assets/img/trailer-serving.webp" alt="" width="886" height="468" loading="lazy">
-                <img class="rig__rim rig__rim--l" src="assets/img/rim-l.webp" alt="" width="70" height="70" loading="lazy">
-                <img class="rig__rim rig__rim--r" src="assets/img/rim-r.webp" alt="" width="70" height="70" loading="lazy">
-              </div>
-              <img class="rig__reflect" src="assets/img/trailer-serving.webp" alt="" width="886" height="468" loading="lazy">
-              <span class="rig__dust rig__dust--a"></span><span class="rig__dust rig__dust--b"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="week" data-reveal>
-          <div class="week__head">
-            <h3 class="week__title">This week</h3>
-          </div>
-          <ol class="week__list" data-week role="list"></ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ MENU / THE LINEUP ============ -->
-    <section class="menu" id="menu" aria-labelledby="menu-h">
-      <div class="wrap">
-        <header class="sec-head">
-          <div>
-            <p class="eyebrow" data-reveal>The menu</p>
-            <h2 class="display" id="menu-h" data-split>The lineup.</h2>
-          </div>
-        </header>
-
-        <div class="lineup">
-          <div class="lineup__rail" role="tablist" aria-label="Menu categories" data-menu-tabs>
-            <span class="lineup__ind" aria-hidden="true"></span>
-          </div>
-          <div class="lineup__stage" data-menu-stage>
-            <div class="lineup__panel" role="tabpanel" tabindex="0" data-menu-panel></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ORDER ============ -->
-    <section class="order" id="order" aria-labelledby="order-h">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow" data-reveal>Order</p>
-          <h2 class="display" id="order-h" data-split>Hungry? Tap in.</h2>
-        </header>
-        <div class="ramps">
-          <a class="ramp ramp--direct" href="#order" data-link="order" data-reveal="slash">
-            <span class="ramp__body">
-              <span class="ramp__title">Order direct</span>
-              <span class="ramp__sub" data-ramp-sub="order">Order ahead online, straight from the truck.</span>
-            </span>
-            <span class="ramp__go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
-            <span class="ramp__streaks" aria-hidden="true"><i></i><i></i><i></i></span>
-          </a>
-          <a class="ramp ramp--dash" href="#order" data-link="doordash" data-reveal="slash">
-            <span class="ramp__body">
-              <span class="ramp__title">Order on DoorDash</span>
-              <span class="ramp__sub">Prefer the app? Find Nitro Pizza on DoorDash.</span>
-            </span>
-            <span class="ramp__go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
-            <span class="ramp__streaks" aria-hidden="true"><i></i><i></i><i></i></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ FOLLOW ============ -->
-    <section class="follow" id="follow" aria-labelledby="follow-h">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="eyebrow" data-reveal>Follow the truck</p>
-          <h2 class="follow__handle" id="follow-h" data-fit><span class="r">@</span>NITROPIZZATRUCK</h2>
-          <p class="sec-head__aside" data-reveal>Location drops, schedule changes and what's new on the truck post here first.</p>
-        </header>
-        <div class="socials">
-          <a class="social" href="#" data-link="instagram" target="_blank" rel="noopener" data-reveal="up">
-            <svg class="i social__icon" aria-hidden="true"><use href="#i-ig"/></svg>
-            <span class="social__name">Instagram</span>
-            <span class="social__handle">@nitropizzatruck</span>
-            <svg class="i social__go" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="social" href="#" data-link="facebook" target="_blank" rel="noopener" data-reveal="up">
-            <svg class="i social__icon" aria-hidden="true"><use href="#i-fb"/></svg>
-            <span class="social__name">Facebook</span>
-            <span class="social__handle">Nitro Pizza</span>
-            <svg class="i social__go" aria-hidden="true"><use href="#i-arrow"/></svg>
-          </a>
-          <button class="social social--copy" type="button" data-copy="@nitropizzatruck" data-reveal="up">
-            <svg class="i social__icon" aria-hidden="true"><use href="#i-copy"/></svg>
-            <span class="social__name">Copy handle</span>
-            <span class="social__handle">@nitropizzatruck</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CATERING ============ -->
-    <section class="cater" id="catering" aria-labelledby="cater-h">
-            <div class="wrap cater__grid">
-        <div class="cater__copy">
-          <p class="eyebrow" data-reveal>Catering</p>
-          <h2 class="display cater__title" id="cater-h" data-split><span class="y">We cater.</span></h2>
-          <p class="cater__lede" data-reveal>Bring the Nitro Pizza truck to your event. Send the date, headcount and location and we'll take it from there.</p>
-          <div class="cater__direct" data-reveal>
-            <a class="btn btn--yellow" href="tel:+14023162283" data-link="tel"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Call 402-316-2283</span></a>
-            <a class="btn btn--dark" href="sms:+14023162283" data-link="sms"><svg class="i" aria-hidden="true"><use href="#i-sms"/></svg><span>Text us</span></a>
-          </div>
-          <figure class="cater__rig" data-reveal="wipe">
-            <img src="assets/img/trailer-opposite.webp" alt="The Nitro Pizza trailer, opposite side, with the WE CATER contact panel" width="912" height="414" loading="lazy">
-          </figure>
-        </div>
-
-        <form class="cform" data-cform novalidate data-reveal="up">
-          <p class="cform__title">Catering request</p>
-          <div class="field">
-            <label for="cf-name">Your name</label>
-            <input id="cf-name" name="name" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="cf-phone">Best phone</label>
-            <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
-          </div>
-          <div class="field field--half">
-            <label for="cf-date">Event date</label>
-            <input id="cf-date" name="date" type="date" required>
-          </div>
-          <div class="field field--half">
-            <label for="cf-guests">Guests (approx.)</label>
-            <input id="cf-guests" name="guests" type="number" min="1" inputmode="numeric" required>
-          </div>
-          <div class="field">
-            <label for="cf-where">Event location</label>
-            <input id="cf-where" name="location" autocomplete="street-address" placeholder="Venue or address" required>
-          </div>
-          <div class="field">
-            <label for="cf-notes">Anything else?</label>
-            <textarea id="cf-notes" name="notes" rows="3" placeholder="Event type, serving window, questions"></textarea>
-          </div>
-          <button class="btn btn--yellow cform__submit" type="submit"><span data-cform-label>Text this request</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p class="cform__fine" data-cform-fine>Opens a pre-filled text to 402-316-2283. On a computer? We'll copy it so you can paste it anywhere.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="foot">
-    <div class="wrap foot__grid">
-      <img class="foot__logo" src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776" loading="lazy">
-      <div class="foot__contact">
-        <p class="foot__cater">We cater</p>
-        <a href="https://nitropizzatruck.com">NITROPIZZATRUCK.COM</a>
-        <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
-        <a href="#" data-link="instagram" target="_blank" rel="noopener">@NITROPIZZATRUCK</a>
-      </div>
-      <nav class="foot__nav" aria-label="Footer">
-        <a href="#today">Find the truck</a>
-        <a href="#menu">Menu</a>
-        <a href="#order">Order direct</a>
-        <a href="#order" data-link="doordash">DoorDash</a>
-        <a href="#catering">Catering</a>
-      </nav>
+  <div class="drawer" id="drawer" hidden>
+    <nav aria-label="Mobile">
+      <a href="#menu">Menu</a>
+      <a href="#catering">Catering</a>
+      <a href="#contact">Contact</a>
+      <button type="button" data-sheet-open>Where's the truck</button>
+    </nav>
+    <div class="drawer__meta">
+      <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
+      <a href="#" data-link="instagram">Instagram</a>
+      <a href="#" data-link="facebook">Facebook</a>
     </div>
-    <div class="wrap foot__base">
-      <span>© <span data-bind="year">2026</span> Nitro Pizza</span>
-      <a href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <!-- ============ MOBILE ACTION DOCK ============ -->
-  <nav class="dock" aria-label="Quick actions">
-    <a class="dock__btn dock__btn--order" href="#order" data-link="order"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span>Order</span></a>
-    <a class="dock__btn" href="#order" data-link="doordash"><svg class="i" aria-hidden="true"><use href="#i-dash"/></svg><span>DoorDash</span></a>
-    <a class="dock__btn dock__btn--find" href="#today"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-status="dock">Find truck</span></a>
-  </nav>
-
+  </div>
+  <div class="scrim" data-scrim hidden></div>
   <div class="toast" role="status" aria-live="polite" data-toast></div>
-  <div class="preview" data-preview hidden></div>
 
   <script src="nitro.config.js"></script>
   <script src="assets/js/nitro.js" defer></script>
