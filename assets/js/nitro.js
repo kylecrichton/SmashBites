@@ -1,13 +1,10 @@
 /* ==========================================================================
-   NITRO PIZZA — site engine (v3)
+   NITRO PIZZA — v4 engine
    Reads window.NITRO (nitro.config.js). No frameworks, no build step.
-     1. utils + timezone-correct time
-     2. schedule (config stops, Google Sheet CSV, preview sample stops)
-     3. tracker (status, countdown, week, directions, calendar, share)
-     4. illustrations (pizza, bread bites, finishes, lemonade, cans)
-     5. menu (category pills, accordions, cards, item detail, lemonade picker)
-     6. booking flow (3 steps)
-     7. links, header, order menu, drawer, footer, entrance, boot
+   Router swaps four views in place (#home #menu #find #catering).
+     1. utils + timezone-correct time      2. schedule
+     4. food illustrations + sample menu   5. views: header, home, menu,
+        find, booking, order popover       6. boot
    ========================================================================== */
 (() => {
   'use strict';
@@ -25,7 +22,7 @@
   const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
   const IS_IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const SITE = 'https://' + (biz.website || 'nitropizzatruck.com');
-  const WIDE = matchMedia('(min-width: 1200px)');
+  const PHONE = matchMedia('(max-width: 759px)');
 
   /* ================================================================== 1 */
   const pad = n => String(n).padStart(2, '0');
@@ -165,122 +162,6 @@
     return next ? { kind: 'next', s: next } : { kind: 'none' };
   }
 
-  /* ================================================================== 3 */
-  const rail = $('.rail');
-  const nowEl = $('.now');
-  let today = keyOf(Date.now()), sel = today, feat = 0;
-  const N = n => $(`[data-now="${n}"]`, rail);
-
-  function pickFeat(k) {
-    const st = byDay(k); if (k !== today || !st.length) return 0;
-    const now = Date.now();
-    let i = st.findIndex(s => s.startAt <= now && now < s.endAt);
-    if (i < 0) i = st.findIndex(s => s.startAt > now);
-    return i < 0 ? st.length - 1 : i;
-  }
-  const dirUrl = (a, apple) => apple ? `https://maps.apple.com/?daddr=${encodeURIComponent(a)}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a)}`;
-
-  function renderNow() {
-    const now = Date.now(), st = byDay(sel), isToday = sel === today;
-    const jump = N('jump'), acts = N('acts'), bar = N('bar');
-    jump.hidden = true; jump.onclick = null;
-    let state = 'none', label;
-    if (!st.length) {
-      label = isToday ? 'No stop today' : `${when(sel, today)}, ${monDay(sel)}`;
-      N('name').textContent = isToday ? 'Off the road today' : 'No stop posted';
-      const nx = STOPS.find(s => s.startAt > now && s.date > sel) || STOPS.find(s => s.startAt > now);
-      N('addr').textContent = nx ? `Next stop: ${when(nx.date, today)} — ${nx.name}` : `Watch ${biz.handle} for the next stop.`;
-      N('range').textContent = nx ? range(nx) : '';
-      N('left').textContent = '';
-      bar.hidden = true; acts.hidden = true;
-      if (nx) { jump.hidden = false; jump.textContent = `See ${when(nx.date, today)}'s stop`; jump.onclick = () => select(nx.date); }
-    } else {
-      const s = st[clamp(feat, 0, st.length - 1)];
-      const live = s.startAt <= now && now < s.endAt;
-      if (isToday && live) { state = 'live'; label = 'Live now'; }
-      else if (isToday && s.startAt > now) { state = 'next'; label = 'Up next · today'; }
-      else if (isToday) label = 'Wrapped for today';
-      else { state = 'next'; label = `${when(sel, today)}, ${monDay(sel)}`; }
-      if (s.sample) label += ' · sample';
-      N('name').textContent = s.name;
-      N('addr').textContent = s.address || 'Exact spot posted on Instagram';
-      N('range').textContent = range(s);
-      if (live) {
-        N('left').textContent = `${dur(s.endAt - now)} left`;
-        bar.hidden = false;
-        const f = N('fill'), p = clamp((now - s.startAt) / (s.endAt - s.startAt), 0, 1);
-        requestAnimationFrame(() => f.style.setProperty('--p', (p * 100).toFixed(1) + '%'));
-      } else { bar.hidden = true; N('left').textContent = isToday && s.startAt > now ? `opens in ${dur(s.startAt - now)}` : ''; }
-      acts.hidden = false;
-      const d = N('dir'); d.hidden = !s.address; if (s.address) d.href = dirUrl(s.address, IS_IOS);
-      N('ics').onclick = () => ics(s);
-      N('share').onclick = () => share(s);
-      if (isToday && !live && s.startAt <= now) {
-        const nx = STOPS.find(x => x.startAt > now);
-        if (nx) { jump.hidden = false; jump.textContent = `Next: ${when(nx.date, today)} ${t12(nx.start)} — ${nx.name}`; jump.onclick = () => select(nx.date); }
-      } else if (st.length > 1) {
-        const o = (feat + 1) % st.length;
-        jump.hidden = false; jump.textContent = `Also ${isToday ? 'today' : 'this day'}: ${st[o].name}, ${rangeShort(st[o])}`;
-        jump.onclick = () => { feat = o; renderNow(); };
-      } else if (!isToday) { jump.hidden = false; jump.textContent = 'Back to today'; jump.onclick = () => select(today); }
-    }
-    N('state').textContent = label;
-    nowEl.dataset.state = state;
-  }
-
-  function renderBar() {
-    const g = globalStatus(), L = $('[data-bar="label"]'), Nm = $('[data-bar="name"]');
-    if (g.kind === 'live') { L.textContent = `Live now · until ${t12(g.s.end)}`; Nm.textContent = g.s.name; }
-    else if (g.kind === 'next') { L.textContent = `Next · ${when(g.s.date, today)} ${t12(g.s.start)}`; Nm.textContent = g.s.name; }
-    else { L.textContent = 'Schedule'; Nm.textContent = `Follow ${biz.handle}`; }
-    $('.rail__bar').dataset.state = g.kind;
-    rail.dataset.bar = g.kind;
-  }
-
-  function renderWeek() {
-    const ol = $('[data-week]'); if (!ol) return;
-    const now = Date.now();
-    ol.innerHTML = '';
-    for (let i = 0; i < 7; i++) {
-      const k = addDays(today, i), st = byDay(k), f = st[0];
-      const live = st.some(s => s.startAt <= now && now < s.endAt);
-      const li = document.createElement('li');
-      li.innerHTML = `<button type="button" class="wk${st.length ? '' : ' is-off'}${i === 0 ? ' is-today' : ''}" data-k="${k}">
-        <span class="wk__d"><span class="wk__dow">${i === 0 ? 'Today' : DOW[dowOf(k)]}</span><span class="wk__num">${dayNum(k)}</span></span>
-        <span class="wk__stop">${live ? '<i class="dot is-live"></i>' : ''}<span>${f ? esc(f.name) + (st.length > 1 ? ` +${st.length - 1}` : '') : 'No stop'}</span></span>
-        <span class="wk__t">${f ? rangeShort(f) : ''}</span></button>`;
-      const b = $('button', li);
-      b.setAttribute('aria-label', `${DOWL[dowOf(k)]} ${monDay(k)}: ${f ? st.map(s => `${s.name}, ${range(s)}`).join('; ') : 'no stop posted'}`);
-      b.addEventListener('click', () => select(k));
-      ol.appendChild(li);
-    }
-    markSel();
-  }
-  function markSel() { $$('.wk').forEach(b => { const on = b.dataset.k === sel; b.classList.toggle('is-sel', on); b.setAttribute('aria-pressed', String(on)); }); }
-  function select(k) { sel = k; feat = pickFeat(k); markSel(); renderNow(); }
-
-  const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-  function ics(s) {
-    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nitro Pizza//Truck Schedule//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-      `UID:${s.startAt}-${s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}@${biz.website || 'nitropizzatruck.com'}`,
-      `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(s.startAt)}`, `DTEND:${stamp(s.endAt)}`,
-      `SUMMARY:${icsEsc(`${biz.name} — ${s.name}`)}`, s.address ? `LOCATION:${icsEsc(s.address)}` : '',
-      `DESCRIPTION:${icsEsc(`${biz.name} truck. Order: ${SITE}  ·  Updates: ${biz.handle}`)}`, `URL:${SITE}`,
-      'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
-    const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
-    const a = document.createElement('a'); a.href = url; a.download = `nitro-pizza-${s.date}.ics`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    toast('Calendar file downloaded. Open it to add the stop.');
-  }
-  async function share(s) {
-    const day = s.date === today ? 'Today' : `${DOWL[dowOf(s.date)]} ${monDay(s.date)}`;
-    const text = `${biz.name} truck: ${s.name}${s.address ? ', ' + s.address : ''}. ${day}, ${range(s)}.`;
-    const url = /^https?:/.test(location.href) ? location.href.split('#')[0] : SITE;
-    if (navigator.share) { try { await navigator.share({ title: biz.name, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-    toast((await copyText(`${text} ${url}`)) ? 'Stop details copied.' : text);
-  }
-
   /* ================================================================== 4 */
   let uid = 0;
   function rng(seed) {
@@ -411,17 +292,19 @@
     if (typeof p === 'number') return '$' + (p % 1 ? p.toFixed(2) : p);
     const s = String(p).trim(); return /^\d/.test(s) ? '$' + s : s;
   };
-  function artFor(cat, it) {
-    if (it.photo) return `<img src="${esc(it.photo)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">`;
+  function hash(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; }
+  function artFor(cat, it, big) {
+    if (it.photo) return `<img src="${esc(it.photo)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
     if (cat.id === 'pizza') return pizzaArt(it.art || ['cheese', 'pepperoni', 'sausage', 'veggie'][Math.abs(hash(it.name)) % 4], it.name);
     if (cat.id === 'bread-bites') return bitesArt(it.art || 'bites', it.name);
     if (cat.id === 'finishes') return finishArt(it.color || '#E7A320', it.name, (it.tags || []).some(t => /spic|hot/i.test(t)));
-    if (cat.style === 'lemonade') return glassArt(it.color || '#FED504');
+    if (cat.style === 'lemonade') return glassArt(it.color || '#FED504', big);
     if (cat.style === 'list') return canArt(it.color || CAN[it.name.toLowerCase()] || '#777');
     return pizzaArt('cheese', it.name);
   }
-  function hash(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; }
 
+  /* ================================================================== 5 */
+  /* ---------- menu data (real items, or preview-only samples) ---------- */
   let MENU = [];
   function buildMenu() {
     let anySample = false;
@@ -433,162 +316,262 @@
       }
       return Object.assign({}, c, { items });
     });
-    $('[data-sample-note]').hidden = !anySample;
+    $$('[data-sample-note]').forEach(e => { e.hidden = !anySample; });
   }
 
-  function catContent(c, ci) {
-    const items = c.items;
-    if (!items.length) return `<p class="soonline">Lineup and prices announced soon.</p>`;
-    if (c.style === 'lemonade') {
-      const first = items[0];
-      return `<div class="lemo" data-lemo="${ci}" style="--lc:${esc(first.color || '#FED504')}">
-        <div class="lemo__glass">${glassArt(first.color || '#FED504', true)}</div>
-        <div>
-          <p class="lemo__label">Pick a flavor</p>
-          <div class="flavs" role="radiogroup" aria-label="Lemonade flavor">${items.map((it, j) => `<button type="button" class="flav" role="radio" aria-checked="${j === 0}" data-j="${j}" style="--c:${esc(it.color || '#FED504')}"><i></i>${esc(it.name)}</button>`).join('')}</div>
-          <p class="lemo__name" data-lemo-name>${esc(first.name)} lemonade</p>
-          <p class="lemo__price" data-lemo-price>${esc(price(first.price))}</p>
-        </div></div>`;
-    }
-    if (c.style === 'list') {
-      return `<div class="drinks">${items.map((it, j) => `<button type="button" class="drink card--plain" data-ci="${ci}" data-j="${j}" style="cursor:pointer;color:inherit;text-align:left">${artFor(c, it)}<span><b>${esc(it.name)}</b><span>${esc(price(it.price))}</span></span></button>`).join('')}</div>`;
-    }
-    return `<div class="cards">${items.map((it, j) => `<button type="button" class="card${it.soldOut ? ' is-sold' : ''}" data-ci="${ci}" data-j="${j}">
-        <span class="card__art">${artFor(c, it)}</span>
-        <span class="card__body">
-          <span class="card__top"><span class="card__name">${esc(it.name)}</span><span class="card__price">${esc(price(it.price))}</span></span>
-          ${it.description ? `<span class="card__desc">${esc(it.description)}</span>` : ''}
-          <span class="card__foot">${(it.tags || []).slice(0, 1).map(t => `<span class="card__tag">${esc(t)}</span>`).join('')}${it.soldOut ? '<span class="card__tag">Sold out</span>' : ''}<span class="card__more">Details <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></span>
-        </span></button>`).join('')}</div>`;
+  /* ---------- sliding pill indicator (header nav + menu tabs) ---------- */
+  function placeInd(container, active) {
+    const ind = $('.hd__ind, .seg__ind', container);
+    if (!ind || !active) return;
+    ind.style.setProperty('--x', active.offsetLeft + 'px');
+    ind.style.setProperty('--w', active.offsetWidth + 'px');
   }
 
-  function renderMenu() {
-    buildMenu();
-    const host = $('[data-menu]'), pills = $('[data-cats]');
-    pills.innerHTML = MENU.map((c, i) => `<button type="button" class="cat-pill" data-ci="${i}">${esc(c.name)} <span>${c.items.length || '–'}</span></button>`).join('');
-    host.innerHTML = MENU.map((c, i) => `<section class="mcat${i === 0 ? ' is-open' : ''}" id="cat-${esc(c.id || i)}" data-ci="${i}">
-      <button type="button" class="mcat__btn" aria-expanded="${i === 0}" aria-controls="cp-${i}">
-        <span class="mcat__title"><span class="mcat__name">${esc(c.name)}</span><span class="mcat__meta">${c.items.length ? `${c.items.length} ${c.items.length === 1 ? 'item' : 'items'}` : 'Coming soon'}${c.tagline ? ' · ' + esc(c.tagline) : ''}</span></span>
-        <span class="mcat__chev" aria-hidden="true"><svg class="i"><use href="#i-down"/></svg></span>
-        <span class="mcat__peek">${c.items.map(it => esc(it.name)).join(', ') || 'Lineup announced soon'}</span>
-      </button>
-      <div class="mcat__panel" id="cp-${i}"><div class="mcat__inner"><div class="mcat__content">${catContent(c, i)}</div></div></div>
-    </section>`).join('');
+  /* ---------- router ---------- */
+  const VIEWS = ['home', 'menu', 'find', 'catering'];
+  let current = null;
+  function go(name, opts = {}) {
+    if (!VIEWS.includes(name)) name = 'home';
+    if (name === current) return;
+    const prev = current; current = name;
+    $$('[data-view]').forEach(v => {
+      const on = v.dataset.view === name;
+      v.hidden = !on;
+      v.classList.toggle('is-enter', on && !!prev);
+      if (on) v.scrollTop = 0;
+    });
+    $$('[data-to]').forEach(a => { if (a.dataset.to === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    placeInd($('.hd__nav'), $(`.hd__nav [data-to="${name}"]`));
+    if (prev && !RM) { const w = $('.wipe'); w.classList.remove('run'); void w.offsetWidth; w.classList.add('run'); clearTimeout(go._t); go._t = setTimeout(() => w.classList.remove('run'), 800); }
+    if (name === 'menu') requestAnimationFrame(() => placeInd($('[data-seg]'), $('[data-seg] [aria-selected="true"]')));
+    if (prev && !opts.silent) { const h = $(`[data-view="${name}"] [tabindex="-1"]`); h && h.focus({ preventScroll: true }); }
+    if (name === 'find' || name === 'catering') requestAnimationFrame(drawDots);
+    closeDetail();
+    setOrder(false);
+  }
+  function route() { go((location.hash || '#home').slice(1).split('/')[0]); }
 
-    const setOpen = (sec, open) => { sec.classList.toggle('is-open', open); $('.mcat__btn', sec).setAttribute('aria-expanded', String(open)); syncAll(); };
-    const allBtn = $('[data-expand-all]');
-    const syncAll = () => { const all = $$('.mcat', host).every(s => s.classList.contains('is-open')); allBtn.textContent = all ? 'Collapse all' : 'Expand all'; };
-    $$('.mcat__btn', host).forEach(b => b.addEventListener('click', () => { const s = b.closest('.mcat'); setOpen(s, !s.classList.contains('is-open')); }));
-    allBtn.addEventListener('click', () => { const all = $$('.mcat', host).every(s => s.classList.contains('is-open')); $$('.mcat', host).forEach(s => setOpen(s, !all)); });
-    syncAll();
+  /* ---------- live status: header pill, home card ---------- */
+  function renderLive() {
+    const g = globalStatus(), now = Date.now();
+    const pill = $('[data-live-pill]'), card = $('[data-live-card]');
+    let label, name, state = g.kind, addr = '', rng = '', left = '', p = null;
+    if (g.kind === 'live') {
+      label = 'Live now'; name = g.s.name; addr = g.s.address; rng = range(g.s);
+      left = `${dur(g.s.endAt - now)} left`; p = (now - g.s.startAt) / (g.s.endAt - g.s.startAt);
+    } else if (g.kind === 'next') {
+      label = g.s.date === today ? 'Up next · today' : `Next stop · ${when(g.s.date, today)}`; name = g.s.name; addr = g.s.address;
+      rng = range(g.s); left = g.s.date === today ? `opens in ${dur(g.s.startAt - now)}` : '';
+    } else { label = 'Schedule'; name = `Follow ${biz.handle}`; addr = 'New stops post on Instagram first.'; }
+    const smp = g.s && g.s.sample ? ' · sample' : '';
+    pill.dataset.state = state;
+    $('[data-pill="label"]').textContent = (g.kind === 'live' ? `Live now · until ${t12(g.s.end)}` : g.kind === 'next' ? `Next · ${when(g.s.date, today)} ${t12(g.s.start)}` : 'Schedule') + smp;
+    $('[data-pill="name"]').textContent = name;
+    card.dataset.state = state;
+    $('[data-card="state"]', card).textContent = label + smp;
+    $('[data-card="name"]', card).textContent = name;
+    $('[data-card="addr"]', card).textContent = addr || '';
+    $('[data-card="range"]', card).textContent = rng;
+    $('[data-card="left"]', card).textContent = left;
+    const bar = $('[data-card="bar"]', card); bar.hidden = p == null;
+    if (p != null) requestAnimationFrame(() => $('[data-card="fill"]', card).style.setProperty('--p', (clamp(p, 0, 1) * 100).toFixed(1) + '%'));
+  }
 
-    $$('.cat-pill', pills).forEach(p => p.addEventListener('click', () => {
-      const s = $(`.mcat[data-ci="${p.dataset.ci}"]`, host);
-      setOpen(s, true);
-      s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
-    }));
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => {
-        if (!e.isIntersecting) return;
-        $$('.cat-pill', pills).forEach(p => p.classList.toggle('is-on', p.dataset.ci === e.target.dataset.ci));
-        const on = $('.cat-pill.is-on', pills); if (on) pills.scrollTo({ left: on.offsetLeft - 20, behavior: RM ? 'auto' : 'smooth' });
-      }), { rootMargin: '-30% 0px -60% 0px' });
-      $$('.mcat', host).forEach(s => io.observe(s));
+  /* ---------- home launch tiles ---------- */
+  function renderLaunch() {
+    const host = $('[data-launch]');
+    host.innerHTML = MENU.map((c, i) => {
+      const it = c.items[0] || { name: c.name };
+      const n = c.items.length;
+      return `<button type="button" class="tile" data-cat="${i}"><span class="tile__art" aria-hidden="true">${artFor(c, it)}</span><span class="tile__name">${esc(c.name)}</span><span class="tile__n">${n ? `${n} ${n === 1 ? 'item' : 'items'}` : 'Coming soon'}</span></button>`;
+    }).join('') + `<a class="tile tile--cater" href="#catering"><span class="tile__name">We cater</span><span class="tile__n">Book the truck</span><span class="tile__go" aria-hidden="true"><svg class="i"><use href="#i-go"/></svg></span></a>`;
+    $$('.tile[data-cat]', host).forEach(t => t.addEventListener('click', () => { setCat(+t.dataset.cat); location.hash = '#menu'; }));
+  }
+
+  /* ---------- menu view ---------- */
+  let cat = 0, item = 0;
+  const detail = $('[data-detail]');
+  function renderSeg() {
+    const seg = $('[data-seg]');
+    seg.insertAdjacentHTML('beforeend', MENU.map((c, i) => `<button type="button" role="tab" id="tab-${i}" aria-selected="${i === cat}" data-i="${i}">${esc(c.name)}<span>${c.items.length || ''}</span></button>`).join(''));
+    $$('button', seg).forEach(b => {
+      b.addEventListener('click', () => setCat(+b.dataset.i, true));
+      b.addEventListener('keydown', e => {
+        const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); const j = (cat + n + MENU.length) % MENU.length; setCat(j, true); $(`#tab-${j}`).focus(); }
+      });
+    });
+  }
+  function setCat(i, user) {
+    cat = i; item = 0;
+    const seg = $('[data-seg]');
+    $$('button', seg).forEach(b => b.setAttribute('aria-selected', String(+b.dataset.i === i)));
+    const act = $(`#tab-${i}`);
+    placeInd(seg, act);
+    if (user && act) seg.scrollTo({ left: act.offsetLeft - 40, behavior: RM ? 'auto' : 'smooth' });
+    renderList(user);
+    renderDetail(false);
+  }
+  function renderList(animate) {
+    const c = MENU[cat], list = $('[data-list]');
+    list.setAttribute('role', 'listbox'); list.setAttribute('aria-labelledby', `tab-${cat}`);
+    list.innerHTML = c.items.length ? c.items.map((it, j) => `<button type="button" class="row" role="option" aria-selected="${j === item}" data-j="${j}" style="--i:${j}">
+        <span class="row__art" aria-hidden="true">${artFor(c, it)}</span>
+        <span class="row__txt"><span class="row__name">${esc(it.name)}</span>${it.description ? `<span class="row__desc">${esc(it.description)}</span>` : ''}</span>
+        <span class="row__price">${esc(price(it.price))}</span></button>`).join('')
+      : `<p class="row" style="cursor:default;grid-template-columns:1fr">Lineup and prices announced soon. Follow ${esc(biz.handle)} for the drop.</p>`;
+    list.classList.remove('is-in'); if (animate) { void list.offsetWidth; list.classList.add('is-in'); }
+    $$('.row[data-j]', list).forEach(r => r.addEventListener('click', () => { item = +r.dataset.j; markRows(); renderDetail(true); if (PHONE.matches) openDetail(); }));
+  }
+  function markRows() { $$('.row[data-j]').forEach(r => r.setAttribute('aria-selected', String(+r.dataset.j === item))); }
+  function renderDetail(animate) {
+    const c = MENU[cat], it = c.items[item];
+    const D = n => $(`[data-d="${n}"]`, detail);
+    if (!it) { D('art').innerHTML = artFor(c, { name: c.name }, true); D('cat').textContent = c.name; D('name').textContent = 'Coming soon'; D('price').textContent = ''; D('desc').textContent = 'The full lineup posts here first.'; D('pair').innerHTML = ''; return; }
+    D('art').innerHTML = artFor(c, it, true);
+    D('cat').textContent = c.name + (c.tagline ? ' · ' + c.tagline : '') + (it.sample ? ' · sample' : '');
+    D('name').textContent = it.style === 'lemonade' || c.style === 'lemonade' ? `${it.name} lemonade` : it.name;
+    D('price').textContent = price(it.price);
+    const others = c.items.filter(x => x !== it).map(x => x.name);
+    D('desc').textContent = it.description || (c.style === 'lemonade' && others.length ? `Also comes in ${others.join(' and ')}.` : '');
+    const fi = MENU.findIndex(m => m.id === 'finishes');
+    const pair = D('pair');
+    pair.innerHTML = (c.id === 'pizza' || c.id === 'bread-bites') && fi > -1 && MENU[fi].items.length
+      ? `<p>Finish it with</p><div>${MENU[fi].items.map((f, k) => `<button type="button" data-k="${k}">${esc(f.name)}${f.price != null ? ` +${esc(price(f.price))}` : ''}</button>`).join('')}</div>` : '';
+    $$('button', pair).forEach(b => b.addEventListener('click', () => { setCat(fi, true); item = +b.dataset.k; markRows(); renderDetail(true); }));
+    if (animate && !RM) { detail.classList.remove('is-swap'); void detail.offsetWidth; detail.classList.add('is-swap'); }
+  }
+  function openDetail() { detail.classList.add('is-open'); detail.scrollTop = 0; $('[data-detail-back]').focus({ preventScroll: true }); }
+  function closeDetail() { detail.classList.remove('is-open'); }
+
+  /* ---------- find view ---------- */
+  let sel = null, feat = 0;
+  function pickFeat(k) {
+    const st = byDay(k); if (k !== today || !st.length) return 0;
+    const now = Date.now();
+    let i = st.findIndex(s => s.startAt <= now && now < s.endAt);
+    if (i < 0) i = st.findIndex(s => s.startAt > now);
+    return i < 0 ? st.length - 1 : i;
+  }
+  function renderDays() {
+    const ol = $('[data-days]'), now = Date.now();
+    ol.innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const k = addDays(today, i), st = byDay(k), f = st[0], live = st.some(s => s.startAt <= now && now < s.endAt);
+      return `<li><button type="button" class="day${st.length ? '' : ' is-off'}${i === 0 ? ' is-today' : ''}" data-k="${k}" aria-pressed="${k === sel}" aria-label="${DOWL[dowOf(k)]} ${monDay(k)}: ${f ? esc(st.map(s => s.name + ', ' + range(s)).join('; ')) : 'no stop posted'}">
+        <span class="day__d"><span class="day__dow">${i === 0 ? 'Today' : DOW[dowOf(k)]}</span><span class="day__num">${dayNum(k)}</span></span>
+        <span class="day__txt"><span class="day__name">${live ? '<i class="dot" data-state="live" style="animation:pulse 1.8s infinite;background:var(--logo)"></i>' : ''}<span>${f ? esc(f.name) + (st.length > 1 ? ` +${st.length - 1}` : '') : 'No stop'}</span></span><span class="day__sub">${f ? rangeShort(f) + (f.address ? ' · ' + esc(short(f.address)) : '') : 'Off the road'}</span></span>
+      </button></li>`;
+    }).join('');
+    $$('.day', ol).forEach(b => b.addEventListener('click', () => select(b.dataset.k, true)));
+  }
+  function select(k, user) {
+    sel = k; feat = pickFeat(k);
+    $$('.day').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === sel)));
+    renderStop(user);
+  }
+  const dirUrl = (a, apple) => apple ? `https://maps.apple.com/?daddr=${encodeURIComponent(a)}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(a)}`;
+  function renderStop(animate) {
+    const el = $('[data-stop]'), S = n => $(`[data-s="${n}"]`, el), now = Date.now(), st = byDay(sel), isToday = sel === today;
+    let state = 'none', label;
+    const also = S('also'); also.innerHTML = '';
+    if (!st.length) {
+      label = isToday ? 'Today' : `${when(sel, today)}, ${monDay(sel)}`;
+      S('name').textContent = isToday ? 'Off the road today' : 'No stop posted';
+      const nx = STOPS.find(s => s.startAt > now && s.date > sel) || STOPS.find(s => s.startAt > now);
+      S('addr').textContent = nx ? `Next stop: ${when(nx.date, today)}, ${nx.name}.` : `Follow ${biz.handle} for the next stop.`;
+      S('range').textContent = ''; S('left').textContent = ''; S('bar').hidden = true; S('acts').hidden = true;
+      if (nx) also.innerHTML = `<button type="button" data-go="${nx.date}">See ${when(nx.date, today)}'s stop</button>`;
+    } else {
+      const s = st[clamp(feat, 0, st.length - 1)], live = s.startAt <= now && now < s.endAt;
+      if (isToday && live) { state = 'live'; label = 'Live now'; }
+      else if (isToday && s.startAt > now) { state = 'next'; label = 'Up next · today'; }
+      else if (isToday) label = 'Wrapped for today';
+      else { state = 'next'; label = `${when(sel, today)}, ${monDay(sel)}`; }
+      if (s.sample) label += ' · sample stop';
+      S('name').textContent = s.name;
+      S('addr').textContent = s.address || 'Exact spot posted on Instagram';
+      S('range').textContent = range(s);
+      S('left').textContent = live ? `${dur(s.endAt - now)} left` : (isToday && s.startAt > now ? `opens in ${dur(s.startAt - now)}` : '');
+      S('bar').hidden = !live;
+      if (live) requestAnimationFrame(() => S('fill').style.setProperty('--p', (clamp((now - s.startAt) / (s.endAt - s.startAt), 0, 1) * 100).toFixed(1) + '%'));
+      S('acts').hidden = false;
+      const d = S('dir'); d.hidden = !s.address; if (s.address) d.href = dirUrl(s.address, IS_IOS);
+      S('ics').onclick = () => ics(s); S('share').onclick = () => share(s);
+      also.innerHTML = st.map((o, i) => i === feat ? '' : `<button type="button" data-f="${i}">Also ${isToday ? 'today' : 'this day'}: ${esc(o.name)} · ${rangeShort(o)}</button>`).join('');
+      if (isToday && !live && s.startAt <= now) { const nx = STOPS.find(x => x.startAt > now); if (nx) also.insertAdjacentHTML('beforeend', `<button type="button" data-go="${nx.date}">Next: ${when(nx.date, today)} ${t12(nx.start)}</button>`); }
     }
-    $$('.cat-pill', pills)[0]?.classList.add('is-on');
+    $('[data-s="state"]', el).textContent = label;
+    el.dataset.state = state;
+    $$('button[data-f]', also).forEach(b => b.addEventListener('click', () => { feat = +b.dataset.f; renderStop(true); }));
+    $$('button[data-go]', also).forEach(b => b.addEventListener('click', () => select(b.dataset.go, true)));
+    if (animate && !RM) { el.classList.remove('is-swap'); void el.offsetWidth; el.classList.add('is-swap'); }
+  }
+  const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+  function ics(s) {
+    const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nitro Pizza//Truck Schedule//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+      `UID:${s.startAt}-${s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}@${biz.website || 'nitropizzatruck.com'}`,
+      `DTSTAMP:${stamp(Date.now())}`, `DTSTART:${stamp(s.startAt)}`, `DTEND:${stamp(s.endAt)}`,
+      `SUMMARY:${icsEsc(`${biz.name} — ${s.name}`)}`, s.address ? `LOCATION:${icsEsc(s.address)}` : '', `URL:${SITE}`,
+      'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+    const url = URL.createObjectURL(new Blob([body], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a'); a.href = url; a.download = `nitro-pizza-${s.date}.ics`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Calendar file downloaded. Open it to add the stop.');
+  }
+  async function share(s) {
+    const day = s.date === today ? 'Today' : `${DOWL[dowOf(s.date)]} ${monDay(s.date)}`;
+    const text = `${biz.name} truck: ${s.name}${s.address ? ', ' + s.address : ''}. ${day}, ${range(s)}.`;
+    const url = /^https?:/.test(location.href) ? location.href.split('#')[0] + '#find' : SITE + '/#find';
+    if (navigator.share) { try { await navigator.share({ title: biz.name, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    toast((await copyText(`${text} ${url}`)) ? 'Stop details copied.' : text);
+  }
 
-    host.addEventListener('click', e => {
-      const card = e.target.closest('[data-ci][data-j]');
-      if (card) openItem(+card.dataset.ci, +card.dataset.j);
-      const flav = e.target.closest('.flav');
-      if (flav) {
-        const box = flav.closest('[data-lemo]'), c = MENU[+box.dataset.lemo], it = c.items[+flav.dataset.j];
-        $$('.flav', box).forEach(f => f.setAttribute('aria-checked', String(f === flav)));
-        $('svg', box).style.setProperty('--lc', it.color || '#FED504');
-        $('[data-lemo-name]', box).textContent = `${it.name} lemonade`;
-        $('[data-lemo-price]', box).textContent = price(it.price);
+  /* ---------- halftone texture (find + catering panels) ---------- */
+  function drawDots() {
+    $$('[data-dots]').forEach(cv => {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), w = r.width, h = r.height;
+      if (!w || !h) return;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
+      const top = cv.classList.contains('pitch__dots');
+      const s = w < 420 ? 10 : 12, R = Math.max(w, h) * .7, L = Math.hypot(1, .62);
+      const ox = w, oy = top ? 0 : h, dx = -1 / L, dy = (top ? .62 : -.62) / L;
+      x.fillStyle = '#E3021C'; x.beginPath();
+      for (let row = 0, y = 0; y <= h + s; row++, y = row * s * .866) {
+        for (let px = (row % 2) * s / 2; px <= w + s; px += s) {
+          const f = 1 - ((px - ox) * dx + (y - oy) * dy) / R; if (f <= 0) continue;
+          const rad = s * .5 * Math.pow(Math.min(f, 1), 1.1); if (rad < .4) continue;
+          x.moveTo(px + rad, y); x.arc(px, y, rad, 0, Math.PI * 2);
+        }
       }
+      x.fill();
     });
   }
 
-  const dlg = $('[data-item]');
-  function openItem(ci, j) {
-    const c = MENU[ci], it = c.items[j]; if (!it) return;
-    $('[data-item-art]', dlg).innerHTML = artFor(c, it);
-    $('[data-item-cat]', dlg).textContent = c.name + (it.sample ? ' · sample item' : '');
-    $('[data-item-name]', dlg).textContent = it.name;
-    $('[data-item-price]', dlg).textContent = price(it.price) || '';
-    $('[data-item-desc]', dlg).textContent = it.description || '';
-    $('[data-item-tags]', dlg).innerHTML = (it.tags || []).concat(it.soldOut ? ['Sold out'] : []).map(t => `<span>${esc(t)}</span>`).join('');
-    const fi = MENU.findIndex(m => m.id === 'finishes'), pair = $('[data-item-pair]', dlg);
-    pair.innerHTML = (c.id === 'pizza' || c.id === 'bread-bites') && fi > -1 && MENU[fi].items.length
-      ? `<p>Finish it with</p><div>${MENU[fi].items.map((f, k) => `<button type="button" data-ci="${fi}" data-j="${k}">${esc(f.name)}${f.price != null ? ` · ${esc(price(f.price))}` : ''}</button>`).join('')}</div>` : '';
-    $$('button', pair).forEach(b => b.addEventListener('click', () => openItem(+b.dataset.ci, +b.dataset.j)));
-    if (!dlg.open) { dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); }
-    dlg.scrollTop = 0;
-  }
-  function initItem() {
-    if (!dlg) return;
-    $('[data-item-close]', dlg).addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => { const t = $('[data-toast]'); if (t && t.parentElement === dlg) document.body.appendChild(t); });
-  }
-
-  /* ================================================================== 6 */
-  function initWizard() {
-    const f = $('[data-wiz]'); if (!f) return;
+  /* ---------- booking form ---------- */
+  function initBook() {
+    const f = $('[data-book]'), occ = $('[data-occ]'), g = $('[data-guests]'), out = $('[data-guests-out]');
     const endpoint = (C.catering || {}).formEndpoint;
-    const steps = $$('[data-step]', f), bars = $$('.wiz__prog i', f);
-    const back = $('[data-wiz-back]', f), next = $('[data-wiz-next]', f), send = $('[data-wiz-send]', f), fine = $('[data-wiz-fine]', f);
-    const occ = $('[data-group="occasion"]', f), guests = f.elements.guests;
-    let step = 1, occasion = '';
+    let occasion = '';
     f.elements.date.min = today;
-    $('[data-wiz-send-label]', f).textContent = endpoint ? 'Send request' : (IS_TOUCH ? 'Text this request' : 'Copy request');
-
-    $$('.chip', occ).forEach(ch => ch.addEventListener('click', () => {
-      occasion = ch.dataset.v; occ.classList.remove('is-bad');
-      $$('.chip', occ).forEach(x => x.setAttribute('aria-checked', String(x === ch)));
-    }));
-    const markPreset = () => $$('[data-g]', f).forEach(b => b.classList.toggle('is-on', +b.dataset.g === +guests.value));
-    $$('[data-step-guests]', f).forEach(b => b.addEventListener('click', () => { guests.value = Math.max(1, (+guests.value || 0) + +b.dataset.stepGuests); guests.removeAttribute('aria-invalid'); markPreset(); }));
-    $$('[data-g]', f).forEach(b => b.addEventListener('click', () => { guests.value = b.dataset.g; guests.removeAttribute('aria-invalid'); markPreset(); }));
-    guests.addEventListener('input', markPreset); markPreset();
+    $('[data-book-label]').textContent = endpoint ? 'Send request' : (IS_TOUCH ? 'Text this request' : 'Copy request');
+    $('[data-book-fine]').textContent = endpoint ? `Goes straight to the team. Prefer to talk? Call ${biz.phone}.` : IS_TOUCH ? `Opens a pre-filled text to ${biz.phone}.` : `Copies your request so you can text it to ${biz.phone}.`;
+    $$('button', occ).forEach(b => b.addEventListener('click', () => { occasion = b.textContent; occ.classList.remove('is-bad'); $$('button', occ).forEach(x => x.setAttribute('aria-checked', String(x === b))); }));
+    const syncG = () => { const v = +g.value; out.textContent = v >= 400 ? '400+' : v; g.style.setProperty('--v', ((v - g.min) / (g.max - g.min) * 100) + '%'); };
+    g.addEventListener('input', syncG); syncG();
     f.addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
-
-    const v = n => String(f.elements[n].value || '').trim();
-    function valid(n) {
-      let bad = null;
-      const need = el => { if (!String(el.value).trim() || (el.checkValidity && !el.checkValidity())) { el.setAttribute('aria-invalid', 'true'); bad = bad || el; } };
-      if (n === 1) { if (!occasion) { occ.classList.add('is-bad'); bad = bad || $('.chip', occ); } need(f.elements.date); }
-      if (n === 2) { need(guests); need(f.elements.location); }
-      if (n === 3) { need(f.elements.name); need(f.elements.phone); }
-      if (bad) { bad.focus(); toast(n === 1 && !occasion ? 'Pick the occasion and a date.' : 'Fill in the highlighted fields.'); }
-      return !bad;
-    }
-    function summary() {
-      const d = v('date');
-      const rows = [['Occasion', occasion], ['Date', d ? `${DOWL[dowOf(d)]}, ${monDay(d)}` : ''], ['Time', v('when')], ['Guests', `About ${v('guests')}`], ['Location', v('location')]];
-      $('[data-wiz-sum]', f).innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');
-    }
-    function show(n) {
-      step = n;
-      steps.forEach(s => { const on = +s.dataset.step === n; s.hidden = !on; s.classList.toggle('is-on', on); });
-      bars.forEach((b, i) => b.classList.toggle('is-on', i < n));
-      $('[data-wiz-n]', f).textContent = n;
-      back.hidden = n === 1; next.hidden = n === 3; send.hidden = n !== 3;
-      if (n === 3) summary();
-      fine.textContent = n < 3 ? 'Takes about a minute.' : endpoint ? `Goes straight to the team. Prefer to talk? Call ${biz.phone}.` : IS_TOUCH ? `Opens a pre-filled text to ${biz.phone}.` : `Copies your request so you can text it to ${biz.phone}, or just call.`;
-    }
-    next.addEventListener('click', () => { if (valid(step)) { show(step + 1); const first = $('input, select', steps[step - 1]); first && first.focus({ preventScroll: true }); } });
-    back.addEventListener('click', () => show(step - 1));
     f.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!valid(3)) return;
-      const d = v('date');
-      const msg = [`Hi ${biz.name}! Catering request:`, `Occasion: ${occasion}`, `Date: ${DOWL[dowOf(d)]}, ${monDay(d)}, ${d.slice(0, 4)} (${v('when')})`, `Guests: about ${v('guests')}`, `Location: ${v('location')}`, `Name: ${v('name')}`, `Phone: ${v('phone')}`, v('notes') && `Notes: ${v('notes')}`].filter(Boolean).join('\n');
+      let bad = null;
+      if (!occasion) { occ.classList.add('is-bad'); bad = $('button', occ); }
+      ['date', 'location', 'name', 'phone'].forEach(n => { const el = f.elements[n]; if (!String(el.value).trim() || !el.checkValidity()) { el.setAttribute('aria-invalid', 'true'); bad = bad || el; } });
+      if (bad) { bad.focus(); toast('Fill in the highlighted fields.'); return; }
+      const v = n => String(f.elements[n].value || '').trim(), d = v('date');
+      const msg = [`Hi ${biz.name}! Catering request:`, `Occasion: ${occasion}`, `Date: ${DOWL[dowOf(d)]}, ${monDay(d)}, ${d.slice(0, 4)} (${v('when')})`, `Guests: about ${out.textContent}`, `Location: ${v('location')}`, `Name: ${v('name')}`, `Phone: ${v('phone')}`, v('notes') && `Notes: ${v('notes')}`].filter(Boolean).join('\n');
       if (endpoint) {
         try {
-          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ occasion, date: d, when: v('when'), guests: v('guests'), location: v('location'), name: v('name'), phone: v('phone'), notes: v('notes'), message: msg }) });
+          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ occasion, date: d, when: v('when'), guests: out.textContent, location: v('location'), name: v('name'), phone: v('phone'), notes: v('notes'), message: msg }) });
           if (!r.ok) throw new Error('HTTP ' + r.status);
           toast("Request sent. We'll be in touch."); return;
         } catch (err) { copyText(msg); toast(`Couldn't send. Call or text ${biz.phone}; your request was copied.`); return; }
@@ -597,10 +580,11 @@
       if (IS_TOUCH) { location.href = `sms:${TEL}${IS_IOS ? '&' : '?'}body=${encodeURIComponent(msg)}`; toast('Opening your messages…'); }
       else toast(copied ? `Request copied. Text it to ${biz.phone}.` : `Text this to ${biz.phone}: ${msg}`);
     });
-    show(1);
   }
 
-  /* ================================================================== 7 */
+  /* ---------- order popover + links ---------- */
+  const pop = $('#order-pop');
+  function setOrder(open) { if (!pop) return; pop.hidden = !open; $$('[data-order-btn]').forEach(b => b.setAttribute('aria-expanded', String(open))); }
   function wireLinks() {
     $$('[data-link]').forEach(a => {
       const k = a.dataset.link;
@@ -609,129 +593,47 @@
       if (k === 'order' || k === 'doordash') {
         const url = k === 'order' ? links.orderDirect : links.doordash;
         if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return; }
-        if (PREVIEW) { a.addEventListener('click', e => { e.preventDefault(); toast(k === 'order' ? 'Preview: add your online-ordering link as links.orderDirect in nitro.config.js.' : 'Preview: add your DoorDash store link as links.doordash in nitro.config.js.'); }); return; }
-        if (k === 'order') { a.href = `tel:${TEL}`; } else a.hidden = true;
+        if (PREVIEW) { a.addEventListener('click', e => { e.preventDefault(); setOrder(false); toast(k === 'order' ? 'Preview: add your online-ordering link as links.orderDirect in nitro.config.js.' : 'Preview: add your DoorDash store link as links.doordash in nitro.config.js.'); }); return; }
+        if (k === 'order') a.href = `tel:${TEL}`; else a.hidden = true;
       }
     });
-  }
-
-  function openTracker() {
-    if (WIDE.matches) {
-      const n = $('.now'); n.animate && !RM && n.animate([{ background: 'rgba(250,2,68,.14)' }, { background: 'transparent' }], { duration: 1200 });
-      $('.rail__body').scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    setTracker(true);
-    rail.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
-  }
-  function setTracker(open) {
-    rail.classList.toggle('is-open', open);
-    $('[data-tracker-toggle]').setAttribute('aria-expanded', String(open));
-  }
-
-  function initShell() {
-    $('[data-tracker-toggle]').addEventListener('click', () => setTracker(!rail.classList.contains('is-open')));
-    $$('[data-open-tracker]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setDrawer(false); openTracker(); }));
-
-    const dd = $('[data-dd]'), ddBtn = $('[data-dd-btn]', dd), ddMenu = $('#order-menu');
-    const setDD = open => { ddMenu.hidden = !open; dd.classList.toggle('is-open', open); ddBtn.setAttribute('aria-expanded', String(open)); };
-    ddBtn.addEventListener('click', e => { e.stopPropagation(); setDD(ddMenu.hidden); });
-    document.addEventListener('click', e => { if (!dd.contains(e.target)) setDD(false); });
-    ddMenu.addEventListener('click', () => setDD(false));
-
-    const drawer = $('#drawer'), burger = $('[data-drawer-toggle]');
-    function setDrawer(open) {
-      drawer.hidden = !open;
-      burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      $('use', burger).setAttribute('href', open ? '#i-x' : '#i-menu');
-      document.body.style.overflow = open ? 'hidden' : '';
-    }
-    burger.addEventListener('click', () => setDrawer(drawer.hidden));
-    drawer.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
-    addEventListener('keydown', e => { if (e.key === 'Escape') { setDD(false); if (!drawer.hidden) { setDrawer(false); burger.focus(); } } });
-
-    const navMap = new Map($$('.top__nav a[href^="#"]').map(a => [a.getAttribute('href').slice(1), a]));
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => es.forEach(e => { const a = navMap.get(e.target.id); if (a && e.isIntersecting) { navMap.forEach(x => x.classList.remove('is-cur')); a.classList.add('is-cur'); } }), { rootMargin: '-40% 0px -55% 0px' });
-      $$('#menu, #catering, #contact').forEach(s => io.observe(s));
-    }
-  }
-
-  function renderFooter() {
-    const now = Date.now(), up = STOPS.filter(s => s.endAt > now).slice(0, 4), ul = $('[data-foot-stops]');
-    ul.innerHTML = up.length ? up.map(s => `<li><b>${s.date === today ? 'Today' : `${DOW[dowOf(s.date)]} ${dayNum(s.date)}`}</b><span>${esc(s.name)}</span><em>${rangeShort(s)}</em></li>`).join('')
-      : `<li><b>Soon</b><span>Follow ${esc(biz.handle)}</span><em></em></li>`;
-    const g = globalStatus(), H = $('[data-cta-h]'), S = $('[data-cta-sub]');
-    const smp = g.s && g.s.sample ? ' (sample stop)' : '';
-    if (g.kind === 'live') { H.textContent = "We're live right now."; S.textContent = `${g.s.name}${g.s.address ? ', ' + short(g.s.address) : ''}, until ${t12(g.s.end)}.${smp}`; }
-    else if (g.kind === 'next' && g.s.date === today) { H.textContent = "Hungry? We're out today."; S.textContent = `${g.s.name} from ${t12(g.s.start)}.${smp}`; }
-    else if (g.kind === 'next') { H.textContent = `Hungry? Next stop: ${when(g.s.date, today)}.`; S.textContent = `${g.s.name}, ${range(g.s)}.${smp}`; }
-    else { H.textContent = 'Hungry? Follow the truck.'; S.textContent = `New stops post on ${biz.handle} first.`; }
-  }
-
-  function halftone() {
-    const cv = $('[data-dots]'); if (!cv) return;
-    const draw = () => {
-      const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), w = r.width, h = r.height;
-      if (!w || !h) return;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-      const s = w < 420 ? 10 : 13, R = Math.max(w, h) * .62, L = Math.hypot(1, .62), dx = -1 / L, dy = -.62 / L;
-      x.fillStyle = '#E3021C'; x.beginPath();
-      for (let row = 0, y = 0; y <= h + s; row++, y = row * s * .866) {
-        for (let px = (row % 2) * s / 2; px <= w + s; px += s) {
-          const f = 1 - ((px - w) * dx + (y - h) * dy) / R; if (f <= 0) continue;
-          const rad = s * .5 * Math.pow(Math.min(f, 1), .9); if (rad < .4) continue;
-          x.moveTo(px + rad, y); x.arc(px, y, rad, 0, Math.PI * 2);
-        }
-      }
-      x.fill();
-    };
-    draw(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
-  }
-
-  function entrance() {
-    const rig = $('[data-rig]');
-    if (rig && !RM) {
-      const r = rig.getBoundingClientRect(), travel = r.right + 80;
-      rig.style.setProperty('--from', `${-travel}px`);
-      rig.style.setProperty('--turns', (travel / (Math.PI * r.width * .112)).toFixed(2));
-      rig.style.setProperty('--drive', `${clamp(travel / 950, 1.5, 2.3).toFixed(2)}s`);
-    }
-    requestAnimationFrame(() => root.classList.add('is-in'));
+    $$('[data-order-btn]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setOrder(pop.hidden); }));
+    document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) setOrder(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') { setOrder(false); closeDetail(); } });
+    $('[data-detail-back]').addEventListener('click', closeDetail);
   }
 
   function jsonld() {
-    const data = [{ '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: biz.name, url: SITE + '/', telephone: '+1-' + biz.phone, servesCuisine: 'Pizza', image: SITE + '/assets/img/og-image.jpg', logo: SITE + '/assets/img/icon-512.png', sameAs: [links.instagram, links.facebook].filter(Boolean), areaServed: biz.area || undefined }];
-    STOPS.filter(s => !s.sample && s.endAt > Date.now()).slice(0, 10).forEach(s => data.push({
-      '@context': 'https://schema.org', '@type': 'Event', name: `${biz.name} truck — ${s.name}`,
-      startDate: new Date(s.startAt).toISOString(), endDate: new Date(s.endAt).toISOString(),
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
-      location: { '@type': 'Place', name: s.name, address: s.address || biz.area }, organizer: { '@type': 'Organization', name: biz.name, url: SITE + '/' }
-    }));
+    const data = [{ '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: biz.name, url: SITE + '/', telephone: '+1-' + biz.phone, servesCuisine: 'Pizza', image: SITE + '/assets/img/og-image.jpg', sameAs: [links.instagram, links.facebook].filter(Boolean), areaServed: biz.area || undefined }];
+    STOPS.filter(s => !s.sample && s.endAt > Date.now()).slice(0, 10).forEach(s => data.push({ '@context': 'https://schema.org', '@type': 'Event', name: `${biz.name} truck — ${s.name}`, startDate: new Date(s.startAt).toISOString(), endDate: new Date(s.endAt).toISOString(), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: { '@type': 'Place', name: s.name, address: s.address || biz.area }, organizer: { '@type': 'Organization', name: biz.name, url: SITE + '/' } }));
     const t = document.createElement('script'); t.type = 'application/ld+json'; t.textContent = JSON.stringify(data.length === 1 ? data[0] : data); document.head.appendChild(t);
   }
 
+  /* ================================================================== 6 */
+  let today = keyOf(Date.now());
   function tick() {
     const k = keyOf(Date.now());
-    if (k !== today) { const was = sel === today; today = k; if (was || sel < today) sel = today; }
+    if (k !== today) { if (sel === today || !sel || sel < k) sel = k; today = k; }
     if (sel === today) feat = pickFeat(sel);
-    renderWeek(); renderNow(); renderBar(); renderFooter();
+    renderLive(); renderDays(); renderStop(false);
   }
-
   async function boot() {
     $$('[data-bind="year"]').forEach(e => { e.textContent = zParts(Date.now()).y; });
     $$('[data-bind="tz"]').forEach(e => { e.textContent = tzName(); });
-    $$('[data-bind="area-suffix"]').forEach(e => { e.textContent = biz.area ? `, ${biz.area}` : ''; });
-    wireLinks(); renderMenu(); initItem(); initWizard(); initShell(); halftone();
+    $$('[data-bind="area-in"]').forEach(e => { e.textContent = biz.area ? ` in ${biz.area.split(',')[0]}` : ''; });
+    buildMenu(); renderSeg(); setCat(0, false); renderLaunch();
+    wireLinks(); initBook();
+    addEventListener('hashchange', route);
+    route();
     await loadSchedule();
     sel = today; feat = pickFeat(today);
     tick();
     if (usingSample || (PREVIEW && (!links.orderDirect || !links.doordash))) $$('[data-preview-note]').forEach(e => { e.hidden = false; });
     jsonld();
-    await Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(900)]);
-    entrance();
+    const fix = () => { placeInd($('.hd__nav'), $('.hd__nav [aria-current="page"]')); placeInd($('[data-seg]'), $('[data-seg] [aria-selected="true"]')); drawDots(); };
+    if (document.fonts) document.fonts.ready.then(fix);
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fix, 120); });
+    PHONE.addEventListener('change', closeDetail);
     setInterval(tick, 30000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }

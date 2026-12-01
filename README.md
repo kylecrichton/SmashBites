@@ -18,20 +18,21 @@ Preview locally: `python3 -m http.server` in this folder, then open http://local
 
 ## How the site is built
 
-It's built like an app, not a brochure. A food truck site has one main job: answer *where is it right now, and can I order?*
+It works like an app, not a scrolling page. On desktop the page never scrolls: the header switches between four views in place, and each view is built to fit one screen. On phones there's a bottom tab bar with a center Order button.
 
-| Part | What it does |
+| View | What it does |
 |---|---|
-| **Header** | Logo, nav (Menu / Catering / Schedule / Contact), phone, Instagram/Facebook icons and an **Order** drop-down (Order direct / DoorDash). |
-| **Live tracker** | On wide screens it's a sticky left rail. Below 1200px it's a strip under the header ("● Live now · Midtown Lunch Run · Schedule ▾") that expands into the full panel. It shows live/next/wrapped status, a countdown bar, the stop and address, Directions (Apple Maps on iPhone, Google elsewhere), add-to-calendar, share, a 7-day list you can tap, and the order buttons. |
-| **Hero** | Wide italic livery headline. The trailer (cut from the approved wrap) drives in with its wheels spinning, then settles on the red planes. |
-| **Menu** | Sticky category tabs with item counts. Each category opens and closes (Expand all / Collapse all). Item cards carry an illustration, price and description; tapping one opens a detail panel (side panel on desktop, bottom sheet on phones) with "Finish it with" add-ons and order buttons. Lemonade has a flavor picker that changes the glass colour. Drinks are tappable tiles. |
-| **Catering** | WE CATER plus a 3-step booking flow: occasion + date + serving time, then guest count (stepper + presets) + location, then name + phone with a review summary. With no backend it sends a pre-filled text to 402-316-2283 (on a computer it copies the request). Add a form endpoint and it emails instead. |
-| **Footer** | A red call-to-action band that changes with the live schedule ("We're live right now." / "Next stop: Friday"), the next four stops, links, and the brand contact block. |
+| **Header** (always visible) | Logo, segmented tabs (Home · Menu · Find the truck · Catering), the live truck status (click it to see the schedule), Instagram/Facebook, and an **Order** button that opens Order direct / DoorDash. |
+| **Home** | The brand background art, "Pizza that pulls up.", Order direct + DoorDash, a live card for today's stop (countdown bar included), and a row of tiles: each menu category opens the Menu on that category, and a yellow **We cater** tile opens Catering. |
+| **Menu** | Category tabs. The item list is on the left, the selected item is on the right (drawn illustration on a red stage, price, description, "Finish it with" add-ons, order buttons). Clicking changes the content in place; nothing scrolls. On phones the detail opens as a full-screen sheet. Lemonade shows the flavors; drinks show the cans. |
+| **Find the truck** | The next 7 days on the left, the selected day's stop on the right: live / up next / wrapped, address, time, countdown, Directions (Apple Maps on iPhone, Google elsewhere), add to calendar, share, plus other stops that day. |
+| **Catering** | WE CATER with a one-line pitch and a call/text link, beside a one-screen request form: occasion chips, date, serving time, a guest-count slider, location, name, phone and notes. With no backend it sends a pre-filled text to 402-316-2283 (on a computer it copies the request). Add a form endpoint and it emails instead. |
 
-**Preview mode:** while `preview: true`, any empty menu category is filled with clearly labelled *sample* items and prices so you can judge the layout, and the schedule shows sample stops. Both disappear automatically when you add real data or set `preview: false`.
+Changing views plays a quick red-blade sweep (brand planes); reduced-motion users get an instant switch. URLs follow the view (`#menu`, `#find`, `#catering`), so links can be shared and the back button works.
 
-Type is **Archivo** (variable): width 125% italic for display, 100% for everything else. Menu illustrations are drawn in code; add `photo:` to any item to use your own photo instead. Reduced-motion users get the parked truck and no entrance. All times are calculated in **America/Chicago**.
+**Preview mode:** while `preview: true`, empty menu categories show clearly labelled *sample* items and prices, and the schedule shows sample stops. Both disappear automatically when you add real data or set `preview: false`.
+
+Type is **Kanit** Black Italic for display and **Figtree** for everything else. Menu illustrations are drawn in code; add `photo:` to any item to use your own photo instead. All times are calculated in **America/Chicago**.
 
 ## Running it day to day
 
