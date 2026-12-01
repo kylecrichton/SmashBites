@@ -22,13 +22,16 @@ It's built like an app, not a brochure. A food truck site has one main job: answ
 
 | Part | What it does |
 |---|---|
-| **Live tracker** (left rail on desktop, pull-up sheet on phones) | Always visible. Shows the live / next / wrapped status, a countdown bar, the stop name and address, Directions (Apple Maps on iPhone, Google elsewhere), add-to-calendar and share, plus a 7-day list you can tap to load any day, and the **Order direct / DoorDash** buttons. On phones it collapses to a bar at the bottom ("Live now · Midtown Lunch Run · Order"); tap it to pull up the full schedule. |
-| **Hero** | Wide italic livery headline. The trailer (cut from the approved wrap) drives in from the left with wheels spinning to match the distance, then settles on the red planes. |
-| **Menu** | A typeset menu board: categories with rules, dotted leaders to prices, flavour swatches for lemonade. Empty categories say "Announcing soon". No invented items. |
-| **Catering** | WE CATER, contact lines, the opposite-side trailer, and a request form on a red plane. With no backend the form opens a pre-filled text to 402-316-2283 (on a computer it copies the request). Add a form endpoint and it emails instead. |
-| **Footer** | Brand contact block (WE CATER / website / phone / handle), links, service area. |
+| **Header** | Logo, nav (Menu / Catering / Schedule / Contact), phone, Instagram/Facebook icons and an **Order** drop-down (Order direct / DoorDash). |
+| **Live tracker** | On wide screens it's a sticky left rail. Below 1200px it's a strip under the header ("● Live now · Midtown Lunch Run · Schedule ▾") that expands into the full panel. It shows live/next/wrapped status, a countdown bar, the stop and address, Directions (Apple Maps on iPhone, Google elsewhere), add-to-calendar, share, a 7-day list you can tap, and the order buttons. |
+| **Hero** | Wide italic livery headline. The trailer (cut from the approved wrap) drives in with its wheels spinning, then settles on the red planes. |
+| **Menu** | Sticky category tabs with item counts. Each category opens and closes (Expand all / Collapse all). Item cards carry an illustration, price and description; tapping one opens a detail panel (side panel on desktop, bottom sheet on phones) with "Finish it with" add-ons and order buttons. Lemonade has a flavor picker that changes the glass colour. Drinks are tappable tiles. |
+| **Catering** | WE CATER plus a 3-step booking flow: occasion + date + serving time, then guest count (stepper + presets) + location, then name + phone with a review summary. With no backend it sends a pre-filled text to 402-316-2283 (on a computer it copies the request). Add a form endpoint and it emails instead. |
+| **Footer** | A red call-to-action band that changes with the live schedule ("We're live right now." / "Next stop: Friday"), the next four stops, links, and the brand contact block. |
 
-Type is **Archivo** (variable): width 125% italic for display, 100% for everything else. Reduced-motion users get the parked truck and no entrance. All times are calculated in **America/Chicago**, whatever timezone the visitor is in.
+**Preview mode:** while `preview: true`, any empty menu category is filled with clearly labelled *sample* items and prices so you can judge the layout, and the schedule shows sample stops. Both disappear automatically when you add real data or set `preview: false`.
+
+Type is **Archivo** (variable): width 125% italic for display, 100% for everything else. Menu illustrations are drawn in code; add `photo:` to any item to use your own photo instead. Reduced-motion users get the parked truck and no entrance. All times are calculated in **America/Chicago**.
 
 ## Running it day to day
 

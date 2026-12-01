@@ -46,86 +46,88 @@
       <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
       <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
       <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.6 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9a23 23 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.3h2.8V22z" fill="currentColor"/></symbol>
-      <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 2.8 9.5 2l2 5-2.3 1.6a12 12 0 0 0 6.2 6.2L17 12.5l5 2-.8 2.9A3 3 0 0 1 18.3 20 16.5 16.5 0 0 1 4 5.7a3 3 0 0 1 2.6-2.9z" fill="currentColor"/></symbol>
     </defs>
   </svg>
 
   <div class="app">
 
-    <!-- ===== THE TRACKER: sticky left rail on desktop, pull-up sheet on phones ===== -->
-    <aside class="rail" id="tracker" aria-label="Where's the truck">
-      <div class="rail__bar">
-        <button class="rail__handle" type="button" aria-expanded="false" aria-controls="rail-body" data-sheet-toggle>
-          <span class="dot" data-dot></span>
-          <span class="rail__handle-text"><span class="rail__handle-label" data-bar="label">Today</span><span class="rail__handle-name" data-bar="name">Checking the schedule…</span></span>
-          <svg class="i rail__chev" aria-hidden="true"><use href="#i-up"/></svg>
-        </button>
-        <a class="btn btn--y btn--sm rail__bar-order" href="#menu" data-link="order">Order</a>
-      </div>
-
-      <div class="rail__body" id="rail-body">
-        <a class="rail__logo" href="#top" aria-label="Nitro Pizza, back to top">
-          <img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776">
-        </a>
-
-        <section class="now" aria-labelledby="now-name">
-          <p class="now__state"><span class="dot" data-dot></span><span data-now="state">Today</span></p>
-          <h2 class="now__name" id="now-name" data-now="name">Checking the schedule…</h2>
-          <p class="now__addr" data-now="addr"></p>
-          <div class="now__time">
-            <span class="now__range" data-now="range"></span>
-            <span class="now__left" data-now="left"></span>
+    <!-- ================= HEADER ================= -->
+    <header class="top" data-top>
+      <a class="top__logo" href="#top" aria-label="Nitro Pizza, back to top"><img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776"></a>
+      <nav class="top__nav" aria-label="Primary">
+        <a href="#menu">Menu</a>
+        <a href="#catering">Catering</a>
+        <a href="#tracker" data-open-tracker>Schedule</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="top__side">
+        <a class="top__tel" href="tel:+14023162283" data-link="tel"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>402-316-2283</a>
+        <a class="top__icon" href="#" data-link="instagram" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a class="top__icon" href="#" data-link="facebook" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
+        <div class="order-dd" data-dd>
+          <button class="btn btn--y btn--sm" type="button" aria-expanded="false" aria-controls="order-menu" data-dd-btn>Order <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="order-dd__menu" id="order-menu" hidden>
+            <a href="#menu" data-link="order"><b>Order direct</b><span>Order ahead online</span></a>
+            <a href="#menu" data-link="doordash"><b>DoorDash</b><span>Order through the app</span></a>
           </div>
-          <div class="now__bar" data-now="bar" hidden><span data-now="fill"></span></div>
-          <div class="now__acts" data-now="acts">
-            <a class="act act--go" data-now="dir" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>
-            <button class="act" type="button" data-now="ics"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Calendar</button>
-            <button class="act" type="button" data-now="share"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
-          </div>
-          <button class="now__jump" type="button" data-now="jump" hidden></button>
-        </section>
-
-        <section class="week" aria-labelledby="week-h">
-          <h3 class="week__h" id="week-h">This week</h3>
-          <ol class="week__list" data-week></ol>
-          <p class="week__note">Times in <span data-bind="tz">Central</span>. Changes post first on <a href="#" data-link="instagram">Instagram</a>.</p>
-        </section>
-
-        <div class="rail__order">
-          <a class="btn btn--y" href="#menu" data-link="order">Order direct</a>
-          <a class="btn btn--o" href="#menu" data-link="doordash">DoorDash</a>
         </div>
+      </div>
+      <button class="top__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu" data-drawer-toggle>
+        <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </header>
 
-        <div class="rail__meta">
-          <a href="#" data-link="instagram" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
-          <a href="#" data-link="facebook" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
-          <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
-          <span class="rail__preview" data-preview-note hidden>Preview · sample stops</span>
+    <!-- ================= TRACKER: left rail on desktop, drop-down panel below ================= -->
+    <aside class="rail" id="tracker" aria-label="Where's the truck">
+      <button class="rail__bar" type="button" aria-expanded="false" aria-controls="rail-body" data-tracker-toggle>
+        <span class="dot"></span>
+        <span class="rail__bar-text"><span class="rail__bar-label" data-bar="label">Today</span><span class="rail__bar-name" data-bar="name">Checking the schedule…</span></span>
+        <span class="rail__bar-more">Schedule <svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span>
+      </button>
+
+      <div class="rail__wrap" id="rail-body">
+        <div class="rail__body">
+          <a class="rail__logo" href="#top" aria-label="Nitro Pizza, back to top">
+            <img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776">
+          </a>
+
+          <section class="now" aria-labelledby="now-name">
+            <p class="now__state"><span class="dot"></span><span data-now="state">Today</span></p>
+            <h2 class="now__name" id="now-name" data-now="name">Checking the schedule…</h2>
+            <p class="now__addr" data-now="addr"></p>
+            <div class="now__time"><span data-now="range"></span><span class="now__left" data-now="left"></span></div>
+            <div class="now__bar" data-now="bar" hidden><span data-now="fill"></span></div>
+            <div class="now__acts" data-now="acts">
+              <a class="act act--go" data-now="dir" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>
+              <button class="act" type="button" data-now="ics"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Calendar</button>
+              <button class="act" type="button" data-now="share"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+            </div>
+            <button class="now__jump" type="button" data-now="jump" hidden></button>
+          </section>
+
+          <section class="week" aria-labelledby="week-h">
+            <h3 class="week__h" id="week-h">This week</h3>
+            <ol class="week__list" data-week></ol>
+            <p class="week__note">Times in <span data-bind="tz">Central</span>. Changes post first on <a href="#" data-link="instagram">Instagram</a>.</p>
+          </section>
+
+          <div class="rail__order">
+            <a class="btn btn--y" href="#menu" data-link="order">Order direct</a>
+            <a class="btn btn--o" href="#menu" data-link="doordash">DoorDash</a>
+          </div>
         </div>
       </div>
     </aside>
 
-    <!-- ===== THE SITE ===== -->
+    <!-- ================= SITE ================= -->
     <div class="canvas">
-      <header class="top" data-top>
-        <a class="top__logo" href="#top" aria-label="Nitro Pizza, back to top"><img src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776"></a>
-        <nav class="top__nav" aria-label="Primary">
-          <a href="#menu">Menu</a>
-          <a href="#catering">Catering</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <div class="top__side">
-          <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
-          <a class="top__icon" href="#" data-link="instagram" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
-          <a class="top__icon" href="#" data-link="facebook" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
-        </div>
-        <button class="top__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu" data-drawer-toggle>
-          <svg class="i" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </header>
-
       <main id="main">
         <section class="hero" id="top" aria-labelledby="hero-h">
           <div class="hero__stage" aria-hidden="true">
@@ -136,17 +138,14 @@
             </svg>
             <canvas class="hero__dots" data-dots></canvas>
           </div>
-
           <div class="hero__copy">
             <h1 class="hero__h" id="hero-h"><span>Hot pizza.</span> <span>Moving target.</span></h1>
             <p class="hero__sub">Pizza, Bread Bites, Signature Finishes and lemonade from the Nitro Pizza truck. Track it live, order ahead, or book it for your event.</p>
             <div class="hero__ctas">
               <a class="btn btn--y" href="#menu" data-link="order">Order direct</a>
-              <a class="btn btn--o" href="#menu" data-link="doordash">DoorDash</a>
-              <button class="hero__find" type="button" data-sheet-open>Where's the truck today? <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <a class="btn btn--o" href="#menu">See the menu</a>
             </div>
           </div>
-
           <div class="rig" data-rig aria-hidden="true">
             <div class="rig__streaks"><i></i><i></i><i></i></div>
             <div class="rig__body">
@@ -158,22 +157,84 @@
           </div>
         </section>
 
+        <!-- MENU -->
         <section class="menu" id="menu" aria-labelledby="menu-h">
-          <div class="menu__side">
-            <h2 class="h2" id="menu-h">Menu</h2>
-            <p class="menu__lede">Pizza, Bread Bites, Signature Finishes, lemonade and cold drinks. The full lineup and prices post here first, and on <a href="#" data-link="instagram">@nitropizzatruck</a>.</p>
-            <ul class="menu__links">
-              <li><a href="#menu" data-link="order">Order direct <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-              <li><a href="#menu" data-link="doordash">Order on DoorDash <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-            </ul>
+          <div class="menu__head">
+            <div>
+              <h2 class="h2" id="menu-h">Menu</h2>
+              <p class="menu__lede">Tap any item for the details. Order ahead online or through DoorDash.</p>
+              <p class="menu__sample" data-sample-note hidden>Preview: sample items and prices until your real menu is added.</p>
+            </div>
+            <button class="menu__all" type="button" data-expand-all>Expand all</button>
           </div>
-          <div class="board" data-menu></div>
+          <nav class="cats" aria-label="Menu categories" data-cats></nav>
+          <div class="menu__body" data-menu></div>
         </section>
 
+        <!-- CATERING -->
         <section class="cater" id="catering" aria-labelledby="cater-h">
           <div class="cater__info">
             <h2 class="h2 cater__h" id="cater-h">We cater</h2>
-            <p class="cater__lede">Bring the truck to your event. Send the date, headcount and location and we'll come back to you with the details.</p>
+            <p class="cater__lede">Bring the truck to your event. Answer three quick questions and we'll get back to you with the details.</p>
+          </div>
+          <form class="wiz" data-wiz novalidate>
+            <div class="wiz__head">
+              <p class="wiz__title">Book the truck</p>
+              <p class="wiz__count"><span data-wiz-n>1</span> of 3</p>
+            </div>
+            <div class="wiz__prog" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+
+            <fieldset class="wiz__step is-on" data-step="1">
+              <legend>What's the occasion?</legend>
+              <div class="chips" role="radiogroup" aria-label="Occasion" data-group="occasion">
+                <button type="button" class="chip" role="radio" aria-checked="false" data-v="Office lunch">Office lunch</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-v="Private party">Private party</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-v="School or church">School or church</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-v="Community event">Community event</button>
+                <button type="button" class="chip" role="radio" aria-checked="false" data-v="Something else">Something else</button>
+              </div>
+              <div class="row2">
+                <div class="f"><label for="w-date">Date</label><input id="w-date" name="date" type="date" required></div>
+                <div class="f"><label for="w-when">Serving time</label>
+                  <select id="w-when" name="when">
+                    <option>Lunch</option><option>Afternoon</option><option>Dinner</option><option>Late night</option><option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="wiz__step" data-step="2" hidden>
+              <legend>How many people, and where?</legend>
+              <div class="f">
+                <label for="w-guests">Guests</label>
+                <div class="stepper">
+                  <button type="button" aria-label="Fewer guests" data-step-guests="-10"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input id="w-guests" name="guests" type="number" min="1" inputmode="numeric" value="50" required>
+                  <button type="button" aria-label="More guests" data-step-guests="10"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+                <div class="presets" data-presets><button type="button" data-g="25">25</button><button type="button" data-g="50">50</button><button type="button" data-g="100">100</button><button type="button" data-g="200">200+</button></div>
+              </div>
+              <div class="f"><label for="w-where">Event location</label><input id="w-where" name="location" autocomplete="street-address" placeholder="Venue name or address" required></div>
+            </fieldset>
+
+            <fieldset class="wiz__step" data-step="3" hidden>
+              <legend>How do we reach you?</legend>
+              <div class="row2">
+                <div class="f"><label for="w-name">Name</label><input id="w-name" name="name" autocomplete="name" required></div>
+                <div class="f"><label for="w-phone">Phone</label><input id="w-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+              </div>
+              <div class="f"><label for="w-notes">Anything else? <span class="opt">Optional</span></label><textarea id="w-notes" name="notes" rows="2" placeholder="Budget, dietary needs, questions"></textarea></div>
+              <dl class="wiz__sum" data-wiz-sum></dl>
+            </fieldset>
+
+            <div class="wiz__nav">
+              <button class="btn btn--o" type="button" data-wiz-back hidden>Back</button>
+              <button class="btn btn--y wiz__next" type="button" data-wiz-next>Continue <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button class="btn btn--y wiz__next" type="submit" data-wiz-send hidden><span data-wiz-send-label>Send request</span> <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="wiz__fine" data-wiz-fine></p>
+          </form>
+          <div class="cater__more">
             <dl class="cater__lines">
               <div><dt>Call or text</dt><dd><a href="tel:+14023162283" data-link="tel">402-316-2283</a></dd></div>
               <div><dt>Instagram</dt><dd><a href="#" data-link="instagram">@nitropizzatruck</a></dd></div>
@@ -182,31 +243,40 @@
             <img class="cater__rig" src="assets/img/trailer-opposite.webp" alt="The Nitro Pizza trailer, showing the We Cater contact panel" width="912" height="414" loading="lazy">
           </div>
 
-          <form class="cform" data-cform novalidate>
-            <h3 class="cform__h">Request the truck</h3>
-            <div class="f"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
-            <div class="f"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-            <div class="f f--half"><label for="cf-date">Event date</label><input id="cf-date" name="date" type="date" required></div>
-            <div class="f f--half"><label for="cf-guests">Guests</label><input id="cf-guests" name="guests" type="number" min="1" inputmode="numeric" placeholder="About how many" required></div>
-            <div class="f"><label for="cf-where">Location</label><input id="cf-where" name="location" autocomplete="street-address" placeholder="Venue or address" required></div>
-            <div class="f"><label for="cf-notes">Details</label><textarea id="cf-notes" name="notes" rows="3" placeholder="Event type, serving window, questions"></textarea></div>
-            <button class="btn btn--k cform__go" type="submit"><span data-cform-label>Text this request</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <p class="cform__fine" data-cform-fine>Opens a pre-filled text to 402-316-2283.</p>
-          </form>
         </section>
       </main>
 
+      <!-- FOOTER -->
+      <section class="cta" aria-labelledby="cta-h">
+        <div class="cta__in">
+          <h2 class="cta__h" id="cta-h" data-cta-h>Hungry? Find the truck.</h2>
+          <p class="cta__sub" data-cta-sub></p>
+          <div class="cta__btns">
+            <a class="btn btn--k" href="#menu" data-link="order">Order direct</a>
+            <a class="btn btn--ko" href="#menu" data-link="doordash">DoorDash</a>
+            <a class="btn btn--ko" href="#tracker" data-open-tracker>Full schedule</a>
+          </div>
+        </div>
+      </section>
       <footer class="foot" id="contact">
         <div class="foot__grid">
-          <img class="foot__logo" src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776" loading="lazy">
-          <nav class="foot__col" aria-label="Visit">
-            <p class="foot__h">Visit</p>
-            <a href="#tracker" data-sheet-open-link>Where's the truck</a>
+          <div class="foot__brand">
+            <img class="foot__logo" src="assets/img/logo-cut.webp" alt="Nitro Pizza" width="1257" height="776" loading="lazy">
+            <p>Pizza truck<span data-bind="area-suffix">, Omaha, NE</span>.</p>
+            <div class="foot__social">
+              <a href="#" data-link="instagram" aria-label="Instagram"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg></a>
+              <a href="#" data-link="facebook" aria-label="Facebook"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg></a>
+            </div>
+          </div>
+          <div class="foot__col">
+            <p class="foot__h">Next stops</p>
+            <ul class="foot__stops" data-foot-stops></ul>
+          </div>
+          <nav class="foot__col" aria-label="Footer">
+            <p class="foot__h">Explore</p>
             <a href="#menu">Menu</a>
             <a href="#catering">Catering</a>
-          </nav>
-          <nav class="foot__col" aria-label="Order">
-            <p class="foot__h">Order</p>
+            <a href="#tracker" data-open-tracker>Schedule</a>
             <a href="#menu" data-link="order">Order direct</a>
             <a href="#menu" data-link="doordash">DoorDash</a>
           </nav>
@@ -218,19 +288,38 @@
           </div>
         </div>
         <div class="foot__base">
-          <span>© <span data-bind="year">2026</span> Nitro Pizza · <span data-bind="area">Omaha, NE</span></span>
-          <span data-preview-note hidden>Preview build: sample schedule and placeholder ordering links.</span>
+          <span>© <span data-bind="year">2026</span> Nitro Pizza</span>
+          <span data-preview-note hidden>Preview build: sample schedule, sample menu and placeholder ordering links.</span>
+          <a href="#top">Back to top</a>
         </div>
       </footer>
     </div>
   </div>
 
+  <!-- item detail -->
+  <dialog class="item" data-item aria-labelledby="item-name">
+    <button class="item__x" type="button" aria-label="Close" data-item-close><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="item__art" data-item-art></div>
+    <div class="item__body">
+      <p class="item__cat" data-item-cat></p>
+      <h3 class="item__name" id="item-name" data-item-name></h3>
+      <p class="item__price" data-item-price></p>
+      <p class="item__desc" data-item-desc></p>
+      <div class="item__tags" data-item-tags></div>
+      <div class="item__pair" data-item-pair></div>
+      <div class="item__cta">
+        <a class="btn btn--y" href="#menu" data-link="order">Order direct</a>
+        <a class="btn btn--o" href="#menu" data-link="doordash">DoorDash</a>
+      </div>
+    </div>
+  </dialog>
+
   <div class="drawer" id="drawer" hidden>
     <nav aria-label="Mobile">
       <a href="#menu">Menu</a>
       <a href="#catering">Catering</a>
+      <a href="#tracker" data-open-tracker>Schedule</a>
       <a href="#contact">Contact</a>
-      <button type="button" data-sheet-open>Where's the truck</button>
     </nav>
     <div class="drawer__meta">
       <a href="tel:+14023162283" data-link="tel">402-316-2283</a>
@@ -238,7 +327,6 @@
       <a href="#" data-link="facebook">Facebook</a>
     </div>
   </div>
-  <div class="scrim" data-scrim hidden></div>
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
   <script src="nitro.config.js"></script>
