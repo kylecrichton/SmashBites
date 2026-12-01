@@ -1,0 +1,14 @@
+{
+  "business_name": "Nitro Pizza",
+  "website": "nitropizzatruck.com",
+  "phone": "402-316-2283",
+  "social_handle": "@nitropizzatruck",
+  "display": {
+    "website": "NITROPIZZATRUCK.COM",
+    "phone": "402-316-2283",
+    "social_handle": "@NITROPIZZATRUCK",
+    "catering_heading": "WE CATER"
+  },
+  "email": null,
+  "note": "No email address was supplied. Do not treat the website as an email address. QR squares in the mockup are placeholders."
+}

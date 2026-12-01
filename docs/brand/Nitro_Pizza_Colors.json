@@ -1,0 +1,82 @@
+{
+  "status": "Working sRGB reference palette sampled from supplied raster logo and approved trailer mockup. Not a spot-color or print-proof standard.",
+  "colors": [
+    {
+      "name": "Nitro Logo Red",
+      "token": "nitro-logo-red",
+      "hex": "#FA0244",
+      "rgb": [
+        250,
+        2,
+        68
+      ],
+      "use": "Sampled from supplied original logo; primary logo accent."
+    },
+    {
+      "name": "Deep Crimson",
+      "token": "nitro-crimson",
+      "hex": "#AE0235",
+      "rgb": [
+        174,
+        2,
+        53
+      ],
+      "use": "Sampled from the logo; secondary angular planes."
+    },
+    {
+      "name": "Nitro Yellow",
+      "token": "nitro-yellow",
+      "hex": "#FED504",
+      "rgb": [
+        254,
+        213,
+        4
+      ],
+      "use": "Sampled from the original logo; PIZZA and restrained CTA emphasis."
+    },
+    {
+      "name": "Black",
+      "token": "nitro-black",
+      "hex": "#000000",
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "use": "Original logo background; core brand ground."
+    },
+    {
+      "name": "Charcoal",
+      "token": "nitro-charcoal",
+      "hex": "#121212",
+      "rgb": [
+        18,
+        18,
+        18
+      ],
+      "use": "Sampled working dark surface from the approved trailer render."
+    },
+    {
+      "name": "White",
+      "token": "nitro-white",
+      "hex": "#FEFEFE",
+      "rgb": [
+        254,
+        254,
+        254
+      ],
+      "use": "Sampled near-white from original logo; copy and contrast."
+    },
+    {
+      "name": "Wrap Red",
+      "token": "nitro-wrap-red",
+      "hex": "#E3021C",
+      "rgb": [
+        227,
+        2,
+        28
+      ],
+      "use": "Sampled appearance of the red wrap field in the approved mockup."
+    }
+  ]
+}
