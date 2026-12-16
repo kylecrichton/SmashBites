@@ -41,6 +41,7 @@
     <a href="#reviews">Reviews</a>
     <a href="#about">About</a>
   </nav>
+  <button class="motion" id="motionToggle" type="button" aria-pressed="false" title="Turn the scroll animations off and scroll normally"><i aria-hidden="true"></i><span>Simple scroll</span></button>
   <a class="btn btn--sm nav__cta" href="https://smashbitestruck.com/book">Book the truck</a>
   <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span><span></span><span></span></button>
 </header>
@@ -50,7 +51,9 @@
   <a href="#book">Catering</a>
   <a href="#reviews">Reviews</a>
   <a href="#about">About</a>
+  <a href="#contact">Contact</a>
   <a class="sheet__cta" href="https://smashbitestruck.com/find-the-truck">Find the truck</a>
+  <button class="motion motion--sheet" id="motionToggle2" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Simple scroll</span></button>
 </div>
 
 <main id="top">
@@ -76,7 +79,9 @@
         <a class="btn" href="https://smashbitestruck.com/find-the-truck">Find the truck</a>
         <a class="btn btn--ghost" href="#menu">See the menu</a>
       </div>
+      <ul class="hero__tags" aria-label="Menu at a glance"><li>Smash burgers <b>from $15</b></li><li>Philly steaks <b>$18</b></li><li>Milkshakes <b>$8</b></li></ul>
     </div>
+    <button class="skipstage" type="button" data-skip="#proof">Skip intro <span aria-hidden="true">↓</span></button>
 
     <div class="hud" aria-hidden="true">
       <span class="hud__t"><i class="dot"></i><span id="clock">Omaha, NE</span></span>
@@ -89,7 +94,7 @@
 </section>
 
 <!-- ───────── PROOF ───────── -->
-<section class="proof" aria-labelledby="proof-title">
+<section class="proof" id="proof" aria-labelledby="proof-title">
   <div class="proof__in">
     <div class="proof__copy" data-reveal>
       <p class="eyebrow">EZ Food Trucks Battle</p>
@@ -108,7 +113,7 @@
   <div class="stage__pin reel__pin">
     <div class="reel__side">
       <div class="reel__intro">
-        <p class="eyebrow">Our menu</p>
+        <p class="eyebrow"><span class="no">01</span>Our menu</p>
         <h2 class="hl h2" id="menu-title">Find your<br>favorite.</h2>
         <p class="reel__line">Crispy edges. Big flavor. Something cold to wash it down.</p>
         <p class="reel__count" aria-hidden="true"><span id="reelNow">01</span> / <span id="reelTotal">09</span><span class="bar"><span id="reelBar"></span></span></p>
@@ -121,6 +126,59 @@
       </div>
     </div>
     <ol class="reel__track" id="reelTrack"></ol>
+    <button class="skipstage" type="button" data-skip="#board">Skip the reel <span aria-hidden="true">↓</span></button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- ───────── MENU BOARD ───────── -->
+<section class="board" id="board" aria-labelledby="board-title">
+  <div class="wrap">
+    <header class="board__head">
+      <div data-reveal>
+        <p class="eyebrow"><span class="no">02</span>The board</p>
+        <h2 class="hl h2" id="board-title">Every build,<br>line by line.</h2>
+      </div>
+      <p class="board__note" data-reveal style="--i:1">Every burger is a double smash patty on a toasted buttery potato bun. Chips come with every burger and every Philly. Shakes, sides and drinks are further down.</p>
+    </header>
+    <div class="board__cols">
+      <div data-reveal><h3 class="board__cat">Smash burgers <small>Double patty · potato bun · chips</small></h3><ul class="board__list" id="boardBurgers"></ul></div>
+      <div data-reveal style="--i:1"><h3 class="board__cat">Philly steaks <small>Hoagie roll · chips</small></h3><ul class="board__list" id="boardPhillys"></ul>
+        <div class="board__add"><h3 class="board__cat">Make it yours</h3>
+          <ul class="board__list board__list--add">
+            <li><span class="n">Bacon</span><i></i><b>+$2</b></li>
+            <li><span class="n">Extra patty</span><i></i><b>+$3</b></li>
+            <li><span class="n">Sauce on the side</span><i></i><b>+$2</b></li>
+            <li><span class="n">Jalapeños on a Philly</span><i></i><b>Free</b></li>
+          </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── BUILD SHEET ───────── -->
+<section class="build" id="build" aria-labelledby="build-title">
+  <div class="wrap build__grid">
+    <figure class="build__fig" data-reveal>
+      <div class="build__stage" id="buildStage">
+        <img src="media/cutout-burger.webp" alt="A double smash burger with bacon, onions and melted cheese" width="1600" height="1600" loading="lazy" decoding="async">
+        <button class="pin" data-step="1" style="--x:50%;--y:24%" aria-label="Step 1, the bun">1</button>
+        <button class="pin" data-step="2" style="--x:34%;--y:41%" aria-label="Step 2, the toppings">2</button>
+        <button class="pin" data-step="3" style="--x:70%;--y:56%" aria-label="Step 3, the melt">3</button>
+        <button class="pin" data-step="4" style="--x:50%;--y:72%" aria-label="Step 4, the smash">4</button>
+      </div>
+      <figcaption>Pictured: one of our double smash burgers.</figcaption>
+    </figure>
+    <div class="build__body">
+      <p class="eyebrow" data-reveal><span class="no">03</span>The build sheet</p>
+      <h2 class="hl h2" id="build-title" data-reveal style="--i:1">Built top<br>to bottom.</h2>
+      <ol class="build__steps" id="buildSteps">
+        <li data-step="1"><h3>The bun</h3><p>Toasted and buttery, every time. Burgers go on a potato bun, Phillys on a toasted buttery hoagie roll, and every order comes with chips.</p></li>
+        <li data-step="2"><h3>The toppings &amp; sauce</h3><p>Pickle chips, grilled onions, jalapeños, thick cut bacon, fried onion strings. Each burger gets its own build, and the sauce is part of it: smash sauce, garlic aioli, BBQ, or a drizzle of Mike's Hot Honey.</p></li>
+        <li data-step="3"><h3>The melt</h3><p>American, cheddar or white American, melted over the patties. The cheese is chosen burger by burger, not an afterthought.</p></li>
+        <li data-step="4"><h3>The smash</h3><p>Two patties, hand-smashed to order for crispy edges and big flavor. Want more? An extra patty is $3 and bacon is $2.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -129,7 +187,7 @@
   <div class="wrap">
     <header class="cold__head">
       <div data-reveal>
-        <p class="eyebrow eyebrow--ink">Round out your order</p>
+        <p class="eyebrow eyebrow--ink"><span class="no">04</span>Round out your order</p>
         <h2 class="hl hl--ink h2" id="cold-title">Something cold.<br>Something on the side.</h2>
       </div>
       <p class="cold__note" data-reveal style="--i:1">Burgers come on a potato bun, and chips come with every burger and every Philly. Availability may vary by event.</p>
@@ -162,11 +220,13 @@
   </div>
 </section>
 
+<div class="tape" aria-hidden="true"><div class="tape__in"><span>Smashed to order</span><i>★</i><span>Served with pride</span><i>★</i><span>Omaha's own</span><i>★</i><span>Smashed to order</span><i>★</i><span>Served with pride</span><i>★</i><span>Omaha's own</span><i>★</i><span>Smashed to order</span><i>★</i><span>Served with pride</span><i>★</i><span>Omaha's own</span><i>★</i></div></div>
+
 <!-- ───────── WHERE WE ROLL: the drawn route ───────── -->
 <section class="stage area" id="area" style="height:420svh" aria-labelledby="area-title">
   <div class="stage__pin area__pin">
     <header class="area__head">
-      <p class="eyebrow">Service area</p>
+      <p class="eyebrow"><span class="no">05</span>Service area</p>
       <h2 class="hl h2" id="area-title">Where we roll.</h2>
     </header>
 
@@ -180,6 +240,24 @@
       <p class="area__body">Public stops for lunch and dinner. Private events, apartment communities and workplaces by booking.</p>
       <p class="area__fine">Schematic route, not to scale. Out-of-area bookings are available on request.</p>
     </div>
+    <button class="skipstage" type="button" data-skip="#story">Skip the route <span aria-hidden="true">↓</span></button>
+  </div>
+</section>
+
+<!-- ───────── STORY ───────── -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="wrap">
+    <header class="story__head">
+      <p class="eyebrow" data-reveal><span class="no">06</span>The story so far</p>
+      <h2 class="hl h2" id="story-title" data-reveal style="--i:1">Year one.<br>Already a name.</h2>
+    </header>
+    <ol class="story__line">
+      <li data-reveal><span class="story__yr">2025</span><h3>Founded in Omaha, Nebraska</h3><p>Smash burgers, Philly steaks and milkshakes from a truck, built on one rule: zero shortcuts.</p></li>
+      <li data-reveal style="--i:1"><span class="story__yr">2025</span><h3>EZ Food Trucks Battle</h3><p>Four competitors went head to head. We won Best Food Truck by popular vote in both categories, with 600+ votes cast.</p>
+        <dl class="story__nums"><div><dt>Competitors</dt><dd>4</dd></div><div><dt>Votes cast</dt><dd>600+</dd></div><div><dt>Categories won</dt><dd>2</dd></div></dl></li>
+      <li data-reveal style="--i:2"><span class="story__yr">Now</span><h3>Two trucks, 200+ events a year</h3><p>Public stops for lunch and dinner, plus catering and open-truck events for workplaces, apartment communities, schools, weddings and parties across the Omaha area.</p>
+        <dl class="story__nums"><div><dt>Trucks</dt><dd>2</dd></div><div><dt>Events a year</dt><dd>200+</dd></div><div><dt>Communities</dt><dd>8</dd></div></dl></li>
+    </ol>
   </div>
 </section>
 
@@ -187,7 +265,7 @@
 <section class="book" id="book" aria-labelledby="book-title">
   <div class="wrap book__grid">
     <div class="book__lead">
-      <p class="eyebrow" data-reveal>Catering &amp; private events</p>
+      <p class="eyebrow" data-reveal><span class="no">07</span>Catering &amp; private events</p>
       <h2 class="hl h2" id="book-title" data-reveal style="--i:1">Bring Smash Bites<br>to your next event.</h2>
       <p class="book__p" data-reveal style="--i:2">Give your guests something to get excited about. We bring hand-smashed burgers, loaded Phillys and cold milkshakes straight to your event, cooked fresh and served from the truck.</p>
       <p class="chips" data-reveal style="--i:3"><span>Corporate lunches</span><span>Weddings</span><span>Private parties</span><span>Community events</span></p>
@@ -228,16 +306,56 @@
   </div>
 </section>
 
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="how__top">
+      <div>
+        <p class="eyebrow" data-reveal>Two ways to book</p>
+        <h2 class="hl h2" id="how-title" data-reveal style="--i:1">Catering<br>or open truck?</h2>
+      </div>
+      <p class="how__help" data-reveal style="--i:2">Not sure? Catering means you pay for everyone. Open truck means guests buy their own.</p>
+    </div>
+
+    <div class="compare" data-reveal role="table" aria-label="Catering compared with open truck">
+      <div class="compare__row compare__row--head" role="row"><span role="columnheader"></span><span role="columnheader">Catering</span><span role="columnheader">Open truck</span></div>
+      <div class="compare__row" role="row"><span role="rowheader">Who pays</span><span role="cell">You do. One host, one tab. Food is handed out.</span><span role="cell">Each guest pays for their own meal.</span></div>
+      <div class="compare__row" role="row"><span role="rowheader">Price</span><span role="cell"><b>From $13 / person</b> with a $850 minimum for 3 hours.</span><span role="cell"><b>$850 sales minimum.</b> Travel outside our service area is calculated on the agreement.</span></div>
+      <div class="compare__row" role="row"><span role="rowheader">Menu</span><span role="cell">Single or double patty burgers, or burgers &amp; Phillys, all with chips. Add sides, sodas or milkshakes.</span><span role="cell">Guests choose their favorites from the full menu.</span></div>
+      <div class="compare__row" role="row"><span role="rowheader">Great for</span><span role="cell">Corporate lunches, weddings, resident events, private parties.</span><span role="cell">Workplaces, neighborhoods, celebrations and community events.</span></div>
+    </div>
+
+    <div class="how__grid">
+      <div>
+        <h3 class="h3 how__h" data-reveal>Book in five steps</h3>
+        <ol class="steps">
+          <li data-reveal><b>Pick your date</b><span>See what's open on the calendar.</span></li>
+          <li data-reveal style="--i:1"><b>Choose your time</b><span>Select a slot, or set your own start and end.</span></li>
+          <li data-reveal style="--i:2"><b>Choose your service</b><span>Catering or open truck.</span></li>
+          <li data-reveal style="--i:3"><b>Tell us about your event</b><span>Location, exact truck spot, guest count, notes.</span></li>
+          <li data-reveal style="--i:4"><b>Review &amp; sign</b><span>Read your agreement, sign, and your date is locked in. We reach out within 24 hours to finalize the menu.</span></li>
+        </ol>
+        <a class="btn" href="https://smashbitestruck.com/book" data-reveal>Start with your date</a>
+      </div>
+      <div>
+        <h3 class="h3 how__h" data-reveal>Events we feed</h3>
+        <ul class="events" data-reveal id="eventTypes"></ul>
+        <p class="how__fine" data-reveal>Book at least 2–4 weeks out for private events. Summer weekends fill fast.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ───────── REVIEWS ───────── -->
 <section class="reviews" id="reviews" aria-labelledby="rev-title">
   <div class="wrap">
     <header class="reviews__head">
       <div data-reveal>
-        <p class="eyebrow eyebrow--ink">Straight from our customers</p>
+        <p class="eyebrow eyebrow--ink"><span class="no">08</span>Straight from our customers</p>
         <h2 class="hl hl--ink h2" id="rev-title">Google reviews.</h2>
       </div>
       <a class="link link--ink" data-reveal style="--i:1" href="https://www.google.com/search?q=Smash+Bites+food+truck+Omaha+reviews" target="_blank" rel="noopener noreferrer">See all Google reviews ↗</a>
     </header>
+    <p class="reviews__sum" data-reveal><b>8 of 8</b> reviews here are five stars. <b>3 of 8</b> name the Hot Honey Smash. <span>Reviews supplied by the owner from Google.</span></p>
     <div class="reviews__cols">
       <figure class="rev" data-reveal><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>I have been searching for the perfect hamburger for my entire adult life! Today I discovered it, in a food truck! I cannot express how absolutely amazing this burger was!!</blockquote><figcaption>Barry Holbrook</figcaption></figure>
       <figure class="rev" data-reveal style="--i:1"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Amazing food! The hot honey jalapeno burger is so good. The perfect mix of sweet and hot 10/10 would recommend.</blockquote><figcaption>Ryan McCoy</figcaption></figure>
@@ -251,11 +369,21 @@
   </div>
 </section>
 
+<section class="club" aria-labelledby="club-title">
+  <div class="club__in">
+    <h2 class="club__h" id="club-title" data-reveal>Join the<br>Smash Club.</h2>
+    <div class="club__side" data-reveal style="--i:1">
+      <p>Text <b>SMASH</b> to <b>833-958-8192</b> and you're in.</p>
+      <a class="btn btn--ink" href="sms:+18339588192?body=SMASH">Text SMASH</a>
+    </div>
+  </div>
+</section>
+
 <!-- ───────── ABOUT + FIND ───────── -->
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="wrap about__grid">
     <div class="about__brand">
-      <p class="eyebrow" data-reveal>About Smash Bites</p>
+      <p class="eyebrow" data-reveal><span class="no">09</span>About Smash Bites</p>
       <h2 class="hl about__h" id="about-title" data-reveal style="--i:1"><span>Omaha's</span><strong>Own.</strong></h2>
       <p class="about__tag" data-reveal style="--i:2">From our griddle to your block.</p>
       <p class="chips" data-reveal style="--i:3"><span>Smash burgers</span><span>Phillys</span><span>Milkshakes</span></p>
@@ -271,6 +399,22 @@
       </div>
       <p class="about__fine" data-reveal style="--i:4">Smash Club: text SMASH to 833-958-8192.</p>
     </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="contact__head">
+      <p class="eyebrow" data-reveal>Get in touch</p>
+      <h2 class="hl h2" id="contact-title" data-reveal style="--i:1">Got something<br>cooking?</h2>
+    </header>
+    <div class="contact__grid">
+      <a class="ccard" data-reveal href="tel:+14023162283"><span>Call</span><b>402-316-2283</b><i aria-hidden="true">→</i></a>
+      <a class="ccard" data-reveal style="--i:1" href="sms:+14023162283"><span>Text us</span><b>402-316-2283</b><i aria-hidden="true">→</i></a>
+      <a class="ccard" data-reveal style="--i:2" href="mailto:smashbitestruck@gmail.com"><span>Email</span><b>smashbitestruck@gmail.com</b><i aria-hidden="true">→</i></a>
+      <a class="ccard ccard--gold" data-reveal style="--i:3" href="https://www.instagram.com/smashbitestruck/" target="_blank" rel="noopener noreferrer"><span>Follow the truck</span><b>@smashbitestruck</b><i aria-hidden="true">↗</i></a>
+    </div>
+    <p class="contact__area" data-reveal>Serving <b>Omaha, Papillion, La Vista, Bellevue, Elkhorn, Gretna and Lincoln, NE</b>, and <b>Council Bluffs, IA</b>. Out-of-area bookings available on request.</p>
   </div>
 </section>
 
